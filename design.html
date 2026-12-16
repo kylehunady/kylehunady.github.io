@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design · Kyle Hunady</title>
-<meta name="description" content="Logos and websites for groups at Caltech.">
+<meta name="description" content="Logos and websites for groups I’m part of.">
 <link rel="canonical" href="https://kylehunady.github.io/design.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kylehunady.github.io/design.html">
 <meta property="og:title" content="Design · Kyle Hunady">
-<meta property="og:description" content="Logos and websites for groups at Caltech.">
+<meta property="og:description" content="Logos and websites for groups I’m part of.">
 <meta property="og:image" content="https://kylehunady.github.io/assets/img/og-card.png?v=20261201d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
@@ -89,8 +89,8 @@
         <div class="bcitem__kind">Website (WordPress)</div>
         <p class="design__links"><a href="https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Live site</a> · <a href="https://web.archive.org/web/2026/https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Archived copy, 2026</a></p></div>
       <figure class="bcitem__media design__pair">
-        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-gsc-before.jpg" alt="The council home page before: a dark menu bar over a night photo of campus with the council name and mission." width="1440" height="900" loading="lazy"><p class="design__cap">August 2026, from the <a href="https://web.archive.org/web/20260830160331/https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Internet Archive</a>.</p></div>
-        <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-gsc-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-gsc-loop.webp" alt="The Graduate Student Council site, clicking through its menu: a campus garden photo behind the council name and two orange buttons." width="960" height="600" loading="lazy"></picture></div>
+        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-gsc-before.jpg" alt="The council home page before: a dark menu bar over a night photo of campus with the council name and mission." width="1440" height="900" loading="lazy"><img class="design__logo design__logo--mark" src="assets/img/design-gsc-logo-old.png" alt="The old council mark: a yellow-to-red gradient GS with a flame." width="449" height="455" loading="lazy"><p class="design__cap">August 2026, from the <a href="https://web.archive.org/web/20260830160331/https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Internet Archive</a>.</p></div>
+        <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-gsc-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-gsc-loop.webp" alt="The Graduate Student Council site, clicking through its menu: a campus garden photo behind the council name and two orange buttons." width="960" height="600" loading="lazy"></picture><img class="design__logo design__logo--mark" src="assets/img/design-gsc-logo.png" alt="The council mark now: a single-color orange GS with a flame." width="1000" height="1000" loading="lazy"></div>
       </figure>
     </article>
     <!-- TODO (Kyle): GSC newsletter card. Needs a screenshot of one sent issue and a link to its Mailchimp archive page.
@@ -133,6 +133,7 @@
   .design__side--now .design__tag { color: var(--accent); }
   .design__pair .design__logo { margin-top: 0; }
   .design__pair img[src*=gsab] { max-width: 12rem; }
+  .design__pair .design__logo--mark { width: 6rem; margin-top: 0.8rem; }
   .design__pair .design__logo--old { width: 147px; margin-top: 0.8rem; }
   @media (max-width: 700px) { .design .design__pair { grid-template-columns: 1fr; } .design__side--now { order: -1; } }
   .design__cap { font-size: 0.68rem; color: var(--faint); margin-top: 0.3rem; }
