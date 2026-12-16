@@ -68,9 +68,10 @@
       <div><h2 class="bcitem__name">Caltech Alpine Club</h2>
         <div class="bcitem__kind">Logo and website</div>
         <p class="design__links"><a href="https://alpine.caltech.edu/" target="_blank" rel="noreferrer">Live site</a> · <a href="https://web.archive.org/web/2026/https://alpine.caltech.edu/" target="_blank" rel="noreferrer">Archived copy, 2026</a></p></div>
-      <figure class="bcitem__media">
-        <picture><source srcset="assets/img/design-alpine-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-alpine-loop.webp" alt="The Caltech Alpine Club site, clicking through its menu: a group photo on a summit behind the club name and buttons to join, see events and borrow gear." width="960" height="600" loading="lazy"></picture>
-        <img class="design__logo" src="assets/img/design-alpine-logo.png" alt="The Caltech Alpine Club logo." width="1000" height="311" loading="lazy">
+      <figure class="bcitem__media design__pair">
+        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-alpine-before.jpg" alt="The club page before: a Caltech Sites template with a teal title band, a side menu and a mountain poster." width="1440" height="900" loading="lazy"><img class="design__logo design__logo--old" src="assets/img/design-alpine-logo-old.jpg" alt="The old club logo: two crossed ice axes under Caltech Alpine Club in an arc." width="147" height="120" loading="lazy"><p class="design__cap">April 2025, from the <a href="https://web.archive.org/web/20250409103435/https://alpine.caltech.edu/" target="_blank" rel="noreferrer">Internet Archive</a>. Old logo from the club's Facebook page.</p></div>
+        <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-alpine-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-alpine-loop.webp" alt="The Caltech Alpine Club site, clicking through its menu: a group photo on a summit behind the club name and buttons to join, see events and borrow gear." width="960" height="600" loading="lazy"></picture>
+        <img class="design__logo" src="assets/img/design-alpine-logo.png" alt="The Caltech Alpine Club logo." width="1000" height="311" loading="lazy"></div>
       </figure>
     </article>
     <article class="bcitem design" id="gsab">
@@ -88,12 +89,11 @@
         <div class="bcitem__kind">Website (WordPress)</div>
         <p class="design__links"><a href="https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Live site</a> · <a href="https://web.archive.org/web/2026/https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Archived copy, 2026</a></p></div>
       <figure class="bcitem__media design__pair">
-        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-gsc-before.jpg" alt="The council home page before: a dark menu bar and a black box with the council name and mission." width="1200" height="625" loading="lazy"><p class="design__cap">August 2026, from the <a href="https://web.archive.org/web/20260830160331/https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Internet Archive</a>.</p></div>
+        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-gsc-before.jpg" alt="The council home page before: a dark menu bar over a night photo of campus with the council name and mission." width="1440" height="900" loading="lazy"><p class="design__cap">August 2026, from the <a href="https://web.archive.org/web/20260830160331/https://gsc.caltech.edu/" target="_blank" rel="noreferrer">Internet Archive</a>.</p></div>
         <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-gsc-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-gsc-loop.webp" alt="The Graduate Student Council site, clicking through its menu: a campus garden photo behind the council name and two orange buttons." width="960" height="600" loading="lazy"></picture></div>
       </figure>
     </article>
-    <!-- TODO: Alpine "Before" panel. Every Wayback copy of the old Caltech Sites page and the local old-site-archive render without their CMS stylesheets; needs a real screenshot.
-    TODO (Kyle): GSC newsletter card. Needs a screenshot of one sent issue and a link to its Mailchimp archive page.
+    <!-- TODO (Kyle): GSC newsletter card. Needs a screenshot of one sent issue and a link to its Mailchimp archive page.
     <article class="bcitem design" id="gsc-newsletter">
       <div class="bcitem__year">2026</div>
       <div><h2 class="bcitem__name">GSC newsletter</h2>
@@ -106,7 +106,7 @@
         <!-- TODO: links("http://www.its.caltech.edu/~matsci/btfgrp/...") once the new pages are on the server -->
         <p class="design__links">Going live in 2027</p></div>
       <figure class="bcitem__media design__pair">
-        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-fultz-before.jpg" alt="The same page before the new look." width="1200" height="442" loading="lazy"><p class="design__cap">The same page before.</p></div>
+        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-fultz-before.jpg" alt="The group home page before: white serif text on navy blue, six research thumbnails and a group photo." width="1440" height="900" loading="lazy"><p class="design__cap">The same page before.</p></div>
         <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-fultz-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-fultz-loop.webp" alt="The Fultz Group site, clicking through its menu: a blue header with the menu, and a row of six research highlights." width="960" height="600" loading="lazy"></picture></div>
       </figure>
     </article>
@@ -133,6 +133,7 @@
   .design__side--now .design__tag { color: var(--accent); }
   .design__pair .design__logo { margin-top: 0; }
   .design__pair img[src*=gsab] { max-width: 12rem; }
+  .design__pair .design__logo--old { width: 147px; margin-top: 0.8rem; }
   @media (max-width: 700px) { .design .design__pair { grid-template-columns: 1fr; } .design__side--now { order: -1; } }
   .design__cap { font-size: 0.68rem; color: var(--faint); margin-top: 0.3rem; }
   .design__links { font-size: 0.85rem; margin-top: 0.4rem; }
