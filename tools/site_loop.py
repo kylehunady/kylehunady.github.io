@@ -5,8 +5,11 @@
     python -I tools/site_loop.py fultz --base http://127.0.0.1:PORT/
     python -I tools/site_loop.py explore URL    # dump menu links + a screenshot to plan a script
     python -I tools/site_loop.py gsc --encode --quality 48   # re-encode the last take only
+    python -I tools/site_loop.py gsc --width 960             # smaller output (default 1440x900)
 
-Recording takes ~40 s a site; the WebP encode (method 6) takes ~3 min. Keep clips < ~1.5 MB.
+Recording takes ~40 s a site; the WebP encode (method 6) takes ~3 min. Keep clips < ~3 MB at 1440.
+The page always lays out at 1280x800 CSS px; --width sets the rasterisation (deviceScaleFactor =
+width/1280), so a wider clip is sharper, not a different layout. Cursor and click ring scale with it.
 
 Drives headless Microsoft Edge over the Chrome DevTools Protocol (websocket-client, no
 Playwright). Each frame is a real screenshot; the mouse is moved with real CDP mouse events
@@ -43,8 +46,9 @@ ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 VW, VH = 1280, 800          # browser viewport
-OUT_W = 960                 # output width (16:10 -> 960x600)
+OUT_W = 1440                # output width (16:10 -> 1440x900); set by --width via configure()
 SCALE = OUT_W / VW
+K = OUT_W / 960             # cursor/ring size relative to the original 960px clips
 STEP_MS = 80                # duration of one motion frame
 
 # Hide cookie/consent banners without accepting anything.
@@ -186,8 +190,15 @@ def cursor_layer(scale=1.6, ss=4) -> Image.Image:
     return im.resize((w // ss, h // ss), Image.LANCZOS)
 
 
-CURSOR = cursor_layer(scale=1.25)
+CURSOR = cursor_layer(scale=1.25 * K)
 TIP = (2, 2)
+
+
+def configure(width: int):
+    """Set the output width: rasterisation scale, cursor and click-ring size all follow it."""
+    global OUT_W, SCALE, K, CURSOR
+    OUT_W, SCALE, K = width, width / VW, width / 960
+    CURSOR = cursor_layer(scale=1.25 * K)
 
 
 T0 = time.time()
@@ -247,17 +258,18 @@ class Recorder:
     def capture(self, dur=STEP_MS):
         im = self.b.shot()
         if self.ring:
-            rx, ry, age = self.ring
-            rx, ry = rx * SCALE, ry * SCALE
+            cx, cy, age = self.ring                # CSS px; keep them unscaled (the ring must stay put)
+            rx, ry = cx * SCALE, cy * SCALE
             ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
             d = ImageDraw.Draw(ov)
-            r = 7 + age * 5.5
+            r = (7 + age * 5.5) * K
             a = max(0, 210 - age * 38)
-            d.ellipse([rx - r, ry - r, rx + r, ry + r], outline=(255, 140, 0, a), width=3)
+            d.ellipse([rx - r, ry - r, rx + r, ry + r], outline=(255, 140, 0, a), width=max(1, round(3 * K)))
             if age < 2:
-                d.ellipse([rx - 6, ry - 6, rx + 6, ry + 6], fill=(255, 140, 0, 120))
+                r0 = 6 * K
+                d.ellipse([rx - r0, ry - r0, rx + r0, ry + r0], fill=(255, 140, 0, 120))
             im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
-            self.ring = (rx, ry, age + 1) if age < 5 else None
+            self.ring = (cx, cy, age + 1) if age < 5 else None
         im.paste(CURSOR, (int(round(self.x * SCALE - TIP[0])), int(round(self.y * SCALE - TIP[1]))), CURSOR)
         if self.frames and ImageChops.difference(im, self.frames[-1][0]).getbbox() is None:
             self.frames[-1][1] += dur
@@ -465,11 +477,11 @@ def fultz(rec: Recorder, base=None):
 
 @script
 def beamline(rec: Recorder, base=None):
-    """The beamline data viewer. --base = the file:// URL of a viewer page built OUTSIDE this repo with the sample
+    """The beamline data viewer. --base = the http:// URL of a viewer page built OUTSIDE this repo with the sample
     and compound names masked and pressures removed (the masking builder is not published). Opens a scan, then
     Trends vs time, scrolls its panels, and returns to the newest scan."""
     if not base:
-        raise SystemExit("beamline needs --base file:///.../viewer.html (a synthetic-data build)")
+        raise SystemExit("beamline needs --base http://127.0.0.1:PORT/viewer.html (a masked build served by its mock server)")
     page = base.split("#")[0]
     p0 = (1180, 178)
     rec.x, rec.y = p0
@@ -541,7 +553,9 @@ if __name__ == "__main__":
     ap.add_argument("--base", help="base URL for a locally served site (fultz)")
     ap.add_argument("--encode", action="store_true", help="re-encode the last recording only")
     ap.add_argument("--quality", type=int, default=52, help="WebP quality (default 52)")
+    ap.add_argument("--width", type=int, default=1440, help="output width in px, 16:10 (default 1440)")
     a = ap.parse_args()
+    configure(a.width)
     if a.encode:
         Recorder.load(a.site).save(a.site, a.quality)
     elif a.site == "explore":

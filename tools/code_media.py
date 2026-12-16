@@ -4,8 +4,11 @@
 
 1. ESP32-CAM timelapse -> assets/img/code-esp32cam-timelapse.webp (animated, loops) + code-esp32cam-poster.jpg
    (the still shown under prefers-reduced-motion).
-   Source: Kyle's Google Drive export of the camera folder, C:/Users/kyleh/Desktop/CAM0-20261202T223906Z-1-001.zip
-   (1287 JPEGs, CAM0/<name>.jpg). The zip is only READ here (zipfile, nothing extracted, nothing run).
+   Source: Kyle's Google Drive export of the camera folder, CAM0-20261202T223906Z-1-001.zip (1287 JPEGs,
+   CAM0/<name>.jpg), read with zipfile (nothing extracted, nothing run). It sat on the Desktop and is GONE (2026-12-16):
+   the Desktop is transient, never a source. The only copy of the chosen frames is now the unstamped WebP in git
+   (8e3a065); rebuild with --frames-from. If Kyle re-exports the zip, keep it OUTSIDE this public repo, in
+   ~/Documents/2Projects/kylehunady.github.io-sources/esp32cam/ with a README, and pass --zip.
    Filenames carry a 12-hour clock with no am/pm, so frames are ordered by the zip entry time, which is 24-hour.
    Chosen range: 2022-08-01-08-09-26-CAM0.jpg .. 2022-08-01-09-04-38-CAM0.jpg (zip times 20:09:30 to 21:04:42),
    every third photo = 95 frames. The camera faced a rubber plant by a window from 20:07 to 23:15 that evening
@@ -15,6 +18,12 @@
    (contrast-equalised) before publishing; keep that check if the range changes.
    The camera took a photo every 10-14 s (median 12 s); one frame per 3 photos at 10 fps is ~360x real time.
    Output: 600 x 450, EXIF dropped (frames are re-encoded from pixels only).
+   Each frame carries the local time in the bottom-left corner (Kyle, 2026-12-16: "consider putting the local
+   tim (or just mins) in bottom left"), from the zip entry time (the camera's own clock, local time).
+   --frames-from WEBP: the zip is no longer on the Desktop (2026-12-16), so re-stamp the frames of an UNSTAMPED
+   timelapse instead (git show 8e3a065:assets/img/code-esp32cam-timelapse.webp). Its times are then interpolated
+   linearly between the first and last zip times above (20:09:30 .. 21:04:42); the camera's 10-14 s jitter
+   averages out over 3 photos a frame, so the minute shown is within about one minute of the true one.
 
 2. Villager texture -> assets/img/code-villager.png (64 x 64), mapped onto CSS-3D boxes in bc.html between the
    <!-- villager --> markers, which this script also rewrites.
@@ -35,13 +44,50 @@ import re
 import zipfile
 from pathlib import Path
 
-from PIL import Image
+import datetime as dt
+
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 IMG = ROOT / "assets" / "img"
-ZIP = Path.home() / "Desktop" / "CAM0-20261202T223906Z-1-001.zip"
+ZIP = Path.home() / "Documents/2Projects/kylehunady.github.io-sources/esp32cam/CAM0-20261202T223906Z-1-001.zip"
 FIRST, LAST, STEP = "2022-08-01-08-09-26-CAM0.jpg", "2022-08-01-09-04-38-CAM0.jpg", 3
 WIDTH, FPS, HOLD_MS = 600, 10, 1200
+T_FIRST, T_LAST = dt.datetime(2022, 8, 1, 20, 9, 30), dt.datetime(2022, 8, 1, 21, 4, 42)  # zip times, see above
+FONT = Path("C:/Windows/Fonts/segoeuib.ttf")
+
+
+def stamp(im, when):
+    """Local time ("8:09 pm") in the bottom-left corner, white on a dark outline so it reads on light and dark."""
+    im = im.copy()
+    d = ImageDraw.Draw(im)
+    font = ImageFont.truetype(str(FONT), 19)
+    text = f"{when.hour % 12 or 12}:{when.minute:02d} {'am' if when.hour < 12 else 'pm'}"
+    d.text((12, im.height - 12), text, font=font, anchor="ls", fill=(255, 255, 255),
+           stroke_width=2, stroke_fill=(0, 0, 0))
+    return im
+
+
+def save_timelapse(frames, times):
+    frames = [stamp(f, t) for f, t in zip(frames, times)]
+    dur = [1000 // FPS] * len(frames)
+    dur[0] = dur[-1] = HOLD_MS
+    out = IMG / "code-esp32cam-timelapse.webp"
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=dur, loop=0, quality=70, method=6)
+    frames[0].save(IMG / "code-esp32cam-poster.jpg", quality=82)
+    print(f"{out.name}: {len(frames)} frames, {out.stat().st_size / 1e6:.2f} MB, {times[0]:%H:%M:%S} .. {times[-1]:%H:%M:%S}")
+
+
+def timelapse_from_webp(path):
+    """Frames of an unstamped timelapse, with times interpolated between T_FIRST and T_LAST."""
+    im = Image.open(path)
+    frames = []
+    for i in range(im.n_frames):
+        im.seek(i)
+        frames.append(Image.frombytes("RGB", im.size, im.convert("RGB").tobytes()))
+    n = len(frames) - 1
+    times = [T_FIRST + (T_LAST - T_FIRST) * i / n for i in range(len(frames))]
+    save_timelapse(frames, times)
 
 
 def timelapse(zpath):
@@ -55,12 +101,7 @@ def timelapse(zpath):
             im = Image.open(io.BytesIO(z.read(i))).convert("RGB")
             h = round(im.height * WIDTH / im.width)
             frames.append(Image.frombytes("RGB", (WIDTH, h), im.resize((WIDTH, h), Image.LANCZOS).tobytes()))
-    dur = [1000 // FPS] * len(frames)
-    dur[0] = dur[-1] = HOLD_MS
-    out = IMG / "code-esp32cam-timelapse.webp"
-    frames[0].save(out, save_all=True, append_images=frames[1:], duration=dur, loop=0, quality=70, method=6)
-    frames[0].save(IMG / "code-esp32cam-poster.jpg", quality=82)
-    print(f"{out.name}: {len(frames)} frames, {out.stat().st_size / 1e6:.2f} MB, {pick[0].date_time} .. {pick[-1].date_time}")
+    save_timelapse(frames, [dt.datetime(*i.date_time) for i in pick])
 
 
 # ---------------------------------------------------------------- villager
@@ -157,8 +198,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--zip", type=Path, default=ZIP)
     ap.add_argument("--villager-skin", type=Path)
+    ap.add_argument("--frames-from", type=Path, help="re-stamp an unstamped timelapse WebP (no zip needed)")
     ap.add_argument("--skip-timelapse", action="store_true")
+    ap.add_argument("--skip-villager", action="store_true", help="leave code-villager.png and bc.html alone")
     a = ap.parse_args()
-    if not a.skip_timelapse:
+    if a.frames_from:
+        timelapse_from_webp(a.frames_from)
+    elif not a.skip_timelapse:
         timelapse(a.zip)
-    villager(a.villager_skin)
+    if not a.skip_villager:
+        villager(a.villager_skin)
