@@ -1,0 +1,492 @@
+"""Record a short, seamlessly looping animated WebP of someone using a website.
+
+    python -I tools/site_loop.py gsc            # -> assets/img/design-gsc-loop.webp + -poster.jpg
+    python -I tools/site_loop.py alpine
+    python -I tools/site_loop.py fultz --base http://127.0.0.1:PORT/
+    python -I tools/site_loop.py explore URL    # dump menu links + a screenshot to plan a script
+    python -I tools/site_loop.py gsc --encode --quality 48   # re-encode the last take only
+
+Recording takes ~40 s a site; the WebP encode (method 6) takes ~3 min. Keep clips < ~1.5 MB.
+
+Drives headless Microsoft Edge over the Chrome DevTools Protocol (websocket-client, no
+Playwright). Each frame is a real screenshot; the mouse is moved with real CDP mouse events
+(so :hover menus open) and a cursor + click ring is drawn on top in PIL, because a headless
+screenshot has no pointer. Page loads happen off camera: after a click the clip cuts straight
+to the loaded page. Every clip starts and ends on the home page at the top with the cursor in
+the same spot; the closing duplicate frame is dropped so the loop point is invisible.
+
+Cookie banners are hidden with CSS (never clicked: no consent is given). Nothing is typed,
+no form is submitted, nothing is logged into. Run with `python -I` (tools/copy.py shadows
+the stdlib `copy`).
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import json
+import math
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+import websocket  # websocket-client
+from PIL import Image, ImageChops, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+IMG = ROOT / "assets" / "img"
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+VW, VH = 1280, 800          # browser viewport
+OUT_W = 960                 # output width (16:10 -> 960x600)
+SCALE = OUT_W / VW
+STEP_MS = 80                # duration of one motion frame
+
+# Hide cookie/consent banners without accepting anything.
+HIDE_CSS = """
+#cookie-law-info-bar, .cli-modal, .cookie-notice-container, #cookie-notice, .cky-consent-container,
+.cky-overlay, #onetrust-banner-sdk, #onetrust-consent-sdk, .osano-cm-window, #CybotCookiebotDialog,
+.cc-window, .cookie-banner, #cookie-banner, .cookieconsent, [id*=cookie-banner], [class*=cookie-banner],
+[aria-label*="cookie" i][role=dialog], [aria-label*="cookie" i][role=region]
+{ display: none !important; }
+html { scroll-behavior: auto !important; }
+"""
+HIDE_JS = """
+(() => {
+  let s = document.getElementById('__loop_hide');
+  if (!s) { s = document.createElement('style'); s.id = '__loop_hide'; document.head.appendChild(s); }
+  s.textContent = %s;
+  // Any remaining fixed/sticky box near the bottom that talks about cookies.
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+    const t = (el.innerText || '').toLowerCase();
+    if (t.includes('cookie') && t.length < 1500) el.style.setProperty('display', 'none', 'important');
+  }
+  return true;
+})()
+""" % json.dumps(HIDE_CSS)
+
+
+# --------------------------------------------------------------------------- CDP
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+class Browser:
+    def __init__(self):
+        self.port = free_port()
+        self.profile = tempfile.mkdtemp(prefix="site_loop_edge_")
+        self.proc = subprocess.Popen([
+            EDGE, "--headless=new", f"--remote-debugging-port={self.port}",
+            f"--user-data-dir={self.profile}", "--no-first-run", "--no-default-browser-check",
+            "--hide-scrollbars", "--mute-audio", "--disable-gpu",
+            "--disable-renderer-backgrounding", "--disable-background-timer-throttling",
+            "--disable-backgrounding-occluded-windows", f"--window-size={VW},{VH}",
+            "--disable-features=msEdgeSidebarV2,msHubApps,Translate", "about:blank"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(100):
+            try:
+                tabs = json.load(urllib.request.urlopen(f"http://127.0.0.1:{self.port}/json", timeout=1))
+                page = next(t for t in tabs if t.get("type") == "page")
+                break
+            except Exception:
+                time.sleep(0.2)
+        else:
+            raise RuntimeError("Edge did not start")
+        self.ws = websocket.create_connection(page["webSocketDebuggerUrl"], timeout=60,
+                                              suppress_origin=True)
+        self.n = 0
+        self.events: list[dict] = []
+        self.call("Page.enable")
+        self.call("Runtime.enable")
+        # Lay out at VW x VH CSS px but rasterise straight at the output size, and grab JPEG:
+        # PNG encoding inside headless Edge costs ~1 s a frame, JPEG ~0.1 s.
+        self.call("Emulation.setDeviceMetricsOverride", width=VW, height=VH,
+                  deviceScaleFactor=SCALE, mobile=False)
+        self.call("Emulation.setFocusEmulationEnabled", enabled=True)
+        self.call("Page.bringToFront")
+
+    def call(self, method, **params):
+        self.n += 1
+        mid = self.n
+        self.ws.send(json.dumps({"id": mid, "method": method, "params": params}))
+        while True:
+            msg = json.loads(self.ws.recv())
+            if msg.get("id") == mid:
+                if "error" in msg:
+                    raise RuntimeError(f"{method}: {msg['error']}")
+                return msg.get("result", {})
+            if "method" in msg:
+                self.events.append(msg)
+
+    def wait_event(self, name, timeout=20.0) -> bool:
+        end = time.time() + timeout
+        while time.time() < end:
+            for i, e in enumerate(self.events):
+                if e["method"] == name:
+                    del self.events[: i + 1]
+                    return True
+            self.ws.settimeout(max(0.05, end - time.time()))
+            try:
+                msg = json.loads(self.ws.recv())
+            except websocket.WebSocketTimeoutException:
+                break
+            finally:
+                self.ws.settimeout(60)
+            if "method" in msg:
+                self.events.append(msg)
+        return False
+
+    def js(self, expr):
+        r = self.call("Runtime.evaluate", expression=expr, returnByValue=True, awaitPromise=True)
+        return r.get("result", {}).get("value")
+
+    def shot(self) -> Image.Image:
+        r = self.call("Page.captureScreenshot", format="jpeg", quality=94)
+        return Image.open(io.BytesIO(base64.b64decode(r["data"]))).convert("RGB")
+
+    def mouse(self, kind, x, y, **kw):
+        self.call("Input.dispatchMouseEvent", type=kind, x=float(x), y=float(y), **kw)
+
+    def close(self):
+        try:
+            self.call("Browser.close")
+        except Exception:
+            pass
+        try:
+            self.proc.wait(timeout=10)
+        except Exception:
+            self.proc.kill()
+        shutil.rmtree(self.profile, ignore_errors=True)
+
+
+# --------------------------------------------------------------------------- cursor
+ARROW = [(0, 0), (0, 17), (4, 13.2), (7, 20), (10, 18.8), (7.1, 12.2), (12.2, 12.2)]
+
+
+def cursor_layer(scale=1.6, ss=4) -> Image.Image:
+    k = scale * ss
+    pts = [(2 * ss + x * k, 2 * ss + y * k) for x, y in ARROW]
+    w = int(16 * k + 4 * ss)
+    h = int(24 * k + 4 * ss)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon(pts, fill=(255, 255, 255, 255), outline=(255, 255, 255, 255), width=int(3.2 * ss))
+    shrink = [(x, y) for x, y in pts]
+    d.polygon(shrink, fill=(20, 20, 20, 255))
+    d.line(shrink + [shrink[0]], fill=(255, 255, 255, 255), width=int(1.4 * ss))
+    return im.resize((w // ss, h // ss), Image.LANCZOS)
+
+
+CURSOR = cursor_layer(scale=1.25)
+TIP = (2, 2)
+
+
+T0 = time.time()
+
+
+def log(*a):
+    print(f"  [{time.time() - T0:5.1f}s]", *a, flush=True)
+
+
+def ease(t: float) -> float:
+    return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
+
+
+# --------------------------------------------------------------------------- recorder
+class Recorder:
+    def __init__(self, b: Browser):
+        self.b = b
+        self.x, self.y = VW * 0.62, VH * 0.55
+        self.frames: list[list] = []  # [Image, duration_ms]
+        self.ring = None              # (x, y, age)
+
+    # -- page state
+    def goto(self, url):
+        log('goto', len(self.frames))
+        self.b.events.clear()
+        self.b.call("Page.navigate", url=url)
+        self.b.wait_event("Page.loadEventFired", 30)
+        self.settle()
+
+    def settle(self, pause=1.2):
+        """Off camera: hide banners, scroll the whole page once so lazy images load, back to top."""
+        log('settle', len(self.frames))
+        time.sleep(0.6)
+        self.b.js(HIDE_JS)
+        self.b.js("""(async () => { const h = document.documentElement.scrollHeight;
+          for (let y = 0; y < h; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); }
+          window.scrollTo(0, 0); return h; })()""")
+        time.sleep(pause)
+        self.b.js(HIDE_JS)
+        # Loops must close: finish one-shot entrance animations, park endless ones (a bouncing
+        # "scroll down" chevron, a spinner) at t=0 so every visit to a page looks the same.
+        self.b.js("""document.getAnimations().forEach(a => { try {
+            if (a.effect.getComputedTiming().iterations === Infinity) { a.pause(); a.currentTime = 0; }
+            else a.finish(); } catch (e) {} })""")
+        self.b.mouse("mouseMoved", self.x, self.y)
+        time.sleep(0.3)
+
+    def rect(self, js_selector_expr):
+        """Centre of an element found by a JS expression returning an Element."""
+        r = self.b.js(f"""(() => {{ const el = {js_selector_expr}; if (!el) return null;
+            const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()""")
+        if not r:
+            raise RuntimeError(f"element not found: {js_selector_expr}")
+        return r
+
+    # -- frames
+    def capture(self, dur=STEP_MS):
+        im = self.b.shot()
+        if self.ring:
+            rx, ry, age = self.ring
+            rx, ry = rx * SCALE, ry * SCALE
+            ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(ov)
+            r = 7 + age * 5.5
+            a = max(0, 210 - age * 38)
+            d.ellipse([rx - r, ry - r, rx + r, ry + r], outline=(255, 140, 0, a), width=3)
+            if age < 2:
+                d.ellipse([rx - 6, ry - 6, rx + 6, ry + 6], fill=(255, 140, 0, 120))
+            im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+            self.ring = (rx, ry, age + 1) if age < 5 else None
+        im.paste(CURSOR, (int(round(self.x * SCALE - TIP[0])), int(round(self.y * SCALE - TIP[1]))), CURSOR)
+        if self.frames and ImageChops.difference(im, self.frames[-1][0]).getbbox() is None:
+            self.frames[-1][1] += dur
+        else:
+            self.frames.append([im, dur])
+
+    def hold(self, ms):
+        """Stay still for `ms`, sampling a few frames so hover transitions play out."""
+        log('hold', len(self.frames))
+        n = max(1, round(ms / (STEP_MS * 2)))
+        for _ in range(n):
+            time.sleep(STEP_MS * 2 / 1000 * 0.5)
+            self.capture(STEP_MS * 2)
+
+    def move(self, to, ms=700):
+        log('move', len(self.frames))
+        x0, y0 = self.x, self.y
+        x1, y1 = to
+        n = max(2, round(ms / STEP_MS))
+        # slight arc so the path looks hand-made
+        bend = 0.08 * math.hypot(x1 - x0, y1 - y0)
+        for i in range(1, n + 1):
+            t = ease(i / n)
+            self.x = x0 + (x1 - x0) * t
+            self.y = y0 + (y1 - y0) * t - bend * math.sin(math.pi * t)
+            self.b.mouse("mouseMoved", self.x, self.y)
+            self.capture()
+
+    def click(self, navigates=True):
+        log('click', len(self.frames))
+        self.ring = (self.x, self.y, 0)
+        self.capture()
+        self.b.events.clear()
+        self.b.mouse("mousePressed", self.x, self.y, button="left", clickCount=1)
+        self.b.mouse("mouseReleased", self.x, self.y, button="left", clickCount=1)
+        if navigates:
+            if not self.b.wait_event("Page.loadEventFired", 30):
+                raise RuntimeError("click did not navigate")
+            self.settle(pause=0.8)
+        self.capture()
+
+    def scroll(self, to_y, ms=1400):
+        log('scroll', len(self.frames))
+        y0 = self.b.js("window.scrollY") or 0
+        n = max(2, round(ms / STEP_MS))
+        for i in range(1, n + 1):
+            y = y0 + (to_y - y0) * ease(i / n)
+            # wait two animation frames so the screenshot never catches half-painted tiles
+            self.b.js(f"""new Promise(r => {{ window.scrollTo(0, {y:.1f});
+                requestAnimationFrame(() => requestAnimationFrame(r)); }})""")
+            # wheel-free scroll: re-send the mouse position so hover follows the content
+            self.b.mouse("mouseMoved", self.x, self.y)
+            self.capture()
+
+    # -- output
+    def dump(self, name):
+        """Keep the raw frames so the clip can be re-encoded without re-recording (--encode)."""
+        d = Path(tempfile.gettempdir()) / f"site_loop_{name}"
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+        for i, (im, _) in enumerate(self.frames):
+            im.save(d / f"{i:04d}.png")
+        (d / "durations.json").write_text(json.dumps([f[1] for f in self.frames]))
+
+    @classmethod
+    def load(cls, name):
+        d = Path(tempfile.gettempdir()) / f"site_loop_{name}"
+        rec = cls.__new__(cls)
+        durs = json.loads((d / "durations.json").read_text())
+        rec.frames = [[Image.open(d / f"{i:04d}.png").convert("RGB"), t] for i, t in enumerate(durs)]
+        return rec
+
+    def save(self, name, quality=52):
+        frames = [list(f) for f in self.frames]
+        # Seamless loop: the closing frame repeats the opening one, so fold it into it.
+        diff = ImageChops.difference(frames[-1][0], frames[0][0]).convert("L")
+        hist = diff.histogram()
+        changed = sum(hist[16:])  # pixels off by more than encoder noise
+        if changed < 50:
+            frames[0][1] += frames.pop()[1]
+            print(f"  loop closes: last frame == first ({changed} px differ)")
+        else:
+            print(f"  WARNING: last frame != first frame ({changed} px differ, bbox {diff.point(lambda v: 255 if v > 15 else 0).getbbox()})")
+        ims = [f[0] for f in frames]
+        durs = [int(f[1]) for f in frames]
+        out = IMG / f"design-{name}-loop.webp"
+        ims[0].save(out, save_all=True, append_images=ims[1:], duration=durs, loop=0,
+                    quality=quality, method=6, minimize_size=True, allow_mixed=True)
+        poster = IMG / f"design-{name}-poster.jpg"
+        ims[0].save(poster, quality=84, optimize=True, progressive=True)
+        print(f"  {out.name}: {out.stat().st_size / 1e6:.2f} MB, {len(ims)} frames, "
+              f"{sum(durs) / 1000:.1f} s, {ims[0].size[0]}x{ims[0].size[1]}")
+        print(f"  {poster.name}: {poster.stat().st_size / 1e3:.0f} kB")
+
+
+# --------------------------------------------------------------------------- scripts
+def link(text, scope="header, nav, #masthead, .site-header, body"):
+    """JS expression: first visible link in `scope` whose own text is `text` (case-insensitive)."""
+    return f"""[...document.querySelectorAll({json.dumps(scope)})].flatMap(s => [...s.querySelectorAll('a')])
+      .find(a => a.innerText.trim().toLowerCase() === {json.dumps(text.lower())} && a.getBoundingClientRect().width > 0)"""
+
+
+SCRIPTS = {}
+
+
+def script(fn):
+    SCRIPTS[fn.__name__] = fn
+    return fn
+
+
+@script
+def gsc(rec: Recorder, base=None):
+    home = "https://gsc.caltech.edu/"
+    p0 = (930, 660)
+    rec.x, rec.y = p0
+    rec.goto(home)
+    rec.hold(800)
+    rec.move(rec.rect(link("about")), 650)
+    rec.hold(700)
+    rec.move(rec.rect(link("for clubs")), 550)
+    rec.hold(800)
+    rec.click()                                  # -> /resources/ (a short page)
+    rec.hold(700)
+    rec.move(rec.rect("document.querySelector('header a[href=\"https://gsc.caltech.edu/\"]')"), 750)
+    rec.hold(250)
+    rec.click()                                  # -> home, then scroll the long home page
+    rec.move((VW * 0.74, VH * 0.62), 500)
+    rec.scroll(1150, 1500)
+    rec.hold(600)
+    rec.scroll(0, 1100)
+    rec.move(p0, 500)
+
+
+@script
+def alpine(rec: Recorder, base=None):
+    home = "https://alpine.caltech.edu/"
+    p0 = (1010, 650)
+    rec.x, rec.y = p0
+    rec.goto(home)
+    rec.hold(800)
+    rec.move(rec.rect(link("events & trips")), 700)
+    rec.hold(350)
+    rec.move(rec.rect(link("get involved")), 450)
+    rec.hold(350)
+    rec.move(rec.rect(link("gear")), 400)
+    rec.hold(500)
+    rec.click()                                  # -> gear.php
+    rec.hold(500)
+    rec.move((VW * 0.72, VH * 0.6), 500)
+    rec.scroll(900, 1500)
+    rec.hold(500)
+    rec.scroll(0, 1100)
+    rec.move(rec.rect("document.querySelector('header a[href=\"index.php\"], a[href=\"index.php\"]')"), 700)
+    rec.hold(300)
+    rec.click()                                  # -> home
+    rec.move(p0, 800)
+
+
+@script
+def fultz(rec: Recorder, base=None):
+    if not base:
+        raise SystemExit("fultz needs --base, e.g. from: python -m research_kit.serve_page "
+                         "<fultzlab/btfgrp> BTF_Group1.html --expect BTF_Group2.html")
+    home = base.rstrip("/") + "/BTF_Group1.html"
+    p0 = (1150, 640)
+    rec.x, rec.y = p0
+    rec.goto(home)
+    rec.hold(800)
+    rec.move(rec.rect(link("about us")), 750)
+    rec.hold(350)
+    rec.move(rec.rect(link("video talks")), 500)
+    rec.hold(350)
+    rec.move(rec.rect(link("group members")), 400)
+    rec.hold(500)
+    rec.click()                                  # -> BTFGrp_people.html
+    rec.hold(500)
+    rec.move((1150, VH * 0.6), 500)
+    rec.scroll(900, 1500)
+    rec.hold(500)
+    rec.scroll(0, 1100)
+    rec.move(rec.rect(link("home")), 700)
+    rec.hold(300)
+    rec.click()                                  # -> home
+    card = rec.rect("[...document.querySelectorAll('a')].find(a => a.innerText.includes('Glass Transition'))")
+    rec.move(card, 700)
+    rec.hold(500)
+    rec.move(p0, 700)
+
+
+def run(name, base=None, quality=52):
+    b = Browser()
+    try:
+        rec = Recorder(b)
+        SCRIPTS[name](rec, base)
+        rec.dump(name)
+    finally:
+        b.close()
+    rec.save(name, quality)
+
+
+def explore(url):
+    b = Browser()
+    try:
+        rec = Recorder(b)
+        rec.goto(url)
+        links = b.js("""[...document.querySelectorAll('a')].map(a => { const r = a.getBoundingClientRect();
+            return [a.innerText.trim().slice(0, 40), a.getAttribute('href'), a.target, Math.round(r.left), Math.round(r.top),
+                    Math.round(r.width), Math.round(r.height)]; }).filter(l => l[6] > 0 && l[4] < 300)""")
+        for l in links:
+            print(ascii(l))
+        print("scrollHeight", b.js("document.documentElement.scrollHeight"))
+        out = Path(tempfile.gettempdir()) / "site_loop_explore.png"
+        b.shot().save(out)
+        print("screenshot", out)
+    finally:
+        b.close()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("site", help="explore | " + " | ".join(SCRIPTS) if SCRIPTS else "site")
+    ap.add_argument("url", nargs="?")
+    ap.add_argument("--base", help="base URL for a locally served site (fultz)")
+    ap.add_argument("--encode", action="store_true", help="re-encode the last recording only")
+    ap.add_argument("--quality", type=int, default=52, help="WebP quality (default 52)")
+    a = ap.parse_args()
+    if a.encode:
+        Recorder.load(a.site).save(a.site, a.quality)
+    elif a.site == "explore":
+        explore(a.url)
+    else:
+        run(a.site, a.base, a.quality)
