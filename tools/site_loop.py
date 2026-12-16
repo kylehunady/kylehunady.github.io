@@ -486,6 +486,10 @@ def beamline(rec: Recorder, base=None):
     p0 = (1180, 178)
     rec.x, rec.y = p0
     rec.goto(page + "#trends")
+    # Off camera: hide the local-machine bits (the "stop server" link, the data file path + its copy button).
+    rec.b.js("""(() => { const s = document.createElement('style'); s.id = '__loop_beamline';
+        s.textContent = '#stopsrv, code.fpath, a.cpath { display: none !important; }';
+        document.head.appendChild(s); return true; })()""")
     # Start on the newest scan, and click the 4th newest. Visit both off camera first: a visited scan loses its
     # "new" badge, which would otherwise break the loop seam.
     hrefs = rec.b.js("[...document.querySelectorAll('nav a[href*=\"scan_\"]')].slice(0, 4).map(a => a.getAttribute('href'))")
