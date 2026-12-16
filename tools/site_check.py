@@ -52,7 +52,7 @@ def main():
             versions[page] = v
         if noindex:
             continue
-        if f"kyle-hunady.github.io/{page}</loc>" not in sitemap:
+        if f"kylehunady.github.io/{page}</loc>" not in sitemap:
             errors.append(f"{page}: missing from sitemap.xml")
         if page not in home_links and page not in LINK_EXEMPT:
             errors.append(f"{page}: not linked from index.html")

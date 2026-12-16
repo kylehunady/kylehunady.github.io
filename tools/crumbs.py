@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://kyle-hunady.github.io/"
+SITE = "https://kylehunady.github.io/"
 
 RESEARCH = ("Research", "index.html#research")
 PROJECTS = ("Projects", "index.html#projects")

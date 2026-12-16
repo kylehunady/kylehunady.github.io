@@ -13,8 +13,8 @@ SRC = sys.argv[1]; OUT = "assets/Kyle_Hunady_Resume.pdf"
 PHONE = re.compile(r"\(?\d{3}\)?[\s.-]*\d{3}[\s.-]\d{4}")
 LINKS = {"khunady@caltech.edu": "mailto:khunady@caltech.edu",
          "linkedin.com/in/kylehunady": "https://www.linkedin.com/in/kylehunady",
-         "github.com/kyle-hunady": "https://github.com/kyle-hunady",
-         "kyle-hunady.github.io": "https://kyle-hunady.github.io/"}
+         "github.com/kylehunady": "https://github.com/kylehunady",
+         "kylehunady.github.io": "https://kylehunady.github.io/"}
 reg = next(f for f in glob.glob(r"C:/Users/*/AppData/Local/Microsoft/FontCache/4/CloudFonts/Aptos/*.ttf")
            if fitz.Font(fontfile=f).name.strip() == "Aptos Regular")
 d = fitz.open(SRC); p = d[0]

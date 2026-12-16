@@ -1,7 +1,7 @@
-# kyle-hunady.github.io
+# kylehunady.github.io
 
 Personal site. Static HTML, one stylesheet, one script, no build step and no dependencies.
-Push to `main` and GitHub Pages serves it at <https://kyle-hunady.github.io>.
+Push to `main` and GitHub Pages serves it at <https://kylehunady.github.io>.
 
 ```
 index.html            home: hero, about, research (two image-led blocks), projects, outreach, contact
@@ -143,7 +143,7 @@ listing marks them `[has markup]` and those tags must stay.
 **3. Edit on github.com** for a one-line fix from anywhere, including a phone. Commits from the web
 editor deploy on their own:
 
-<https://github.com/kyle-hunady/kyle-hunady.github.io/edit/main/index.html>
+<https://github.com/kylehunady/kylehunady.github.io/edit/main/index.html>
 
 After any of the three, run the tone gate before pushing (see below), and remember Pages caches for
 ten minutes — hard-reload before deciding a change did not land.
