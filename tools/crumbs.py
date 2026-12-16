@@ -33,6 +33,7 @@ PAGES = {
     "squares.html": (PROJECTS, "Sound squares"),
     "automation.html": (PROJECTS, "Literature workflow"),
     "bc.html": (PROJECTS, "Code"),
+    "design.html": (PROJECTS, "Design"),
     "art.html": (PROJECTS, "Art and making"),
     "latte.html": (None, "Latte log"),
 }
