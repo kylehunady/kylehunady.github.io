@@ -297,6 +297,8 @@ class Recorder:
             if not self.b.wait_event("Page.loadEventFired", 30):
                 raise RuntimeError("click did not navigate")
             self.settle(pause=0.8)
+        else:
+            time.sleep(0.6)                      # in-page click: let the view redraw
         self.capture()
 
     def scroll(self, to_y, ms=1400):
@@ -445,6 +447,40 @@ def fultz(rec: Recorder, base=None):
     rec.move(card, 700)
     rec.hold(500)
     rec.move(p0, 700)
+
+
+@script
+def beamline(rec: Recorder, base=None):
+    """The beamline data viewer, recorded from a page built ONLY from synthetic scans (the builder lives outside
+    this repo). --base = that page's file:// URL. Clicks two scans, turns log-y on, goes back to the first."""
+    if not base:
+        raise SystemExit("beamline needs --base file:///.../viewer.html (a synthetic-data build)")
+    start = base.split("#")[0] + "#demo_run%2Fmda%2Fscan_0106.mda"
+    p0 = (1180, 178)
+    rec.x, rec.y = p0
+    rec.goto(start)
+    # Visit the scans off camera first: a visited scan loses its "new" badge, which would break the loop seam.
+    rec.b.js("""(async () => { for (const n of ['0105', '0103', '0106']) {
+        location.hash = 'demo_run%2Fmda%2Fscan_' + n + '.mda'; await new Promise(r => setTimeout(r, 700)); } })()""")
+    time.sleep(1.0)
+    # Freeze the page's clocks (countdown, polling, reload) so the first and last frames match.
+    rec.b.js("for (let i = 1; i < 100000; i++) { clearInterval(i); }")
+    scan = lambda n: rec.rect(f"document.querySelector('nav a[href$=\"scan_{n:04d}.mda\"], a[href$=\"scan_{n:04d}.mda\"]')")
+    logy = "document.getElementById('slog')"
+    rec.hold(800)
+    rec.move(scan(105), 800)
+    rec.click(navigates=False)
+    rec.hold(600)
+    rec.move(scan(103), 450)
+    rec.click(navigates=False)
+    rec.hold(600)
+    rec.move(rec.rect(logy), 800)
+    rec.click(navigates=False)                   # log y on: the phonon shoulders appear
+    rec.hold(1100)
+    rec.move(scan(106), 800)
+    rec.click(navigates=False)                   # back to the first scan (log y resets per scan)
+    rec.hold(500)
+    rec.move(p0, 800)
 
 
 def run(name, base=None, quality=52):
