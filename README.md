@@ -15,6 +15,7 @@ melting.html          project page: entropy of melting with a downloaded machine
 battery.html          project page: Li2OHCl solid electrolyte and foamed NMC cathodes, Georgia Tech (eis-primer.js)
 reu.html              project page: modified clots as a drug target, UC San Diego REU 2021
 squares.html          project page: sound squares for Imagination Squared (the template to copy for a new standard page)
+design.html           Design: logos and websites as one .bcitem.design row each, looping WebP + closed Before panel
 bc.html               Code: small repositories as one .bcitem row each, oldest first
 art.html              art gallery (resin lamp, paper, cyanotypes)
 latte.html            the café: latte gallery, linked only from the footer cup
