@@ -272,6 +272,15 @@ class Recorder:
             time.sleep(STEP_MS * 2 / 1000 * 0.5)
             self.capture(STEP_MS * 2)
 
+    def hold_until(self, js_cond, min_ms, max_real_ms):
+        """Stay still until a page condition is true (real time), then at least `min_ms` more on screen."""
+        log('hold_until', len(self.frames))
+        end = time.time() + max_real_ms / 1000
+        while time.time() < end and not self.b.js(js_cond):
+            self.capture(STEP_MS * 2)
+            time.sleep(0.15)
+        self.hold(min_ms)
+
     def move(self, to, ms=700):
         log('move', len(self.frames))
         x0, y0 = self.x, self.y
@@ -301,14 +310,19 @@ class Recorder:
             time.sleep(0.6)                      # in-page click: let the view redraw
         self.capture()
 
-    def scroll(self, to_y, ms=1400):
+    def scroll(self, to_y, ms=1400, el=None):
+        """Scroll the window, or the element `el` (a JS expression) when the page scrolls a panel instead."""
         log('scroll', len(self.frames))
-        y0 = self.b.js("window.scrollY") or 0
+        y0 = self.b.js(f"({el}).scrollTop" if el else "window.scrollY") or 0
+        if to_y == "end":
+            to_y = self.b.js(f"({el}).scrollHeight - ({el}).clientHeight" if el else
+                             "document.documentElement.scrollHeight - innerHeight")
         n = max(2, round(ms / STEP_MS))
         for i in range(1, n + 1):
             y = y0 + (to_y - y0) * ease(i / n)
+            set_ = f"({el}).scrollTop = {y:.1f}" if el else f"window.scrollTo(0, {y:.1f})"
             # wait two animation frames so the screenshot never catches half-painted tiles
-            self.b.js(f"""new Promise(r => {{ window.scrollTo(0, {y:.1f});
+            self.b.js(f"""new Promise(r => {{ {set_};
                 requestAnimationFrame(() => requestAnimationFrame(r)); }})""")
             # wheel-free scroll: re-send the mouse position so hover follows the content
             self.b.mouse("mouseMoved", self.x, self.y)
@@ -451,36 +465,44 @@ def fultz(rec: Recorder, base=None):
 
 @script
 def beamline(rec: Recorder, base=None):
-    """The beamline data viewer, recorded from a page built ONLY from synthetic scans (the builder lives outside
-    this repo). --base = that page's file:// URL. Clicks two scans, turns log-y on, goes back to the first."""
+    """The beamline data viewer. --base = the file:// URL of a viewer page built OUTSIDE this repo with the sample
+    and compound names masked and pressures removed (the masking builder is not published). Opens a scan, then
+    Trends vs time, scrolls its panels, and returns to the newest scan."""
     if not base:
         raise SystemExit("beamline needs --base file:///.../viewer.html (a synthetic-data build)")
-    start = base.split("#")[0] + "#demo_run%2Fmda%2Fscan_0106.mda"
+    page = base.split("#")[0]
     p0 = (1180, 178)
     rec.x, rec.y = p0
-    rec.goto(start)
-    # Visit the scans off camera first: a visited scan loses its "new" badge, which would break the loop seam.
-    rec.b.js("""(async () => { for (const n of ['0105', '0103', '0106']) {
-        location.hash = 'demo_run%2Fmda%2Fscan_' + n + '.mda'; await new Promise(r => setTimeout(r, 700)); } })()""")
-    time.sleep(1.0)
-    # Freeze the page's clocks (countdown, polling, reload) so the first and last frames match.
-    rec.b.js("for (let i = 1; i < 100000; i++) { clearInterval(i); }")
-    scan = lambda n: rec.rect(f"document.querySelector('nav a[href$=\"scan_{n:04d}.mda\"], a[href$=\"scan_{n:04d}.mda\"]')")
-    logy = "document.getElementById('slog')"
-    rec.hold(800)
-    rec.move(scan(105), 800)
-    rec.click(navigates=False)
+    rec.goto(page + "#trends")
+    # Start on the newest scan, and click the 4th newest. Visit both off camera first: a visited scan loses its
+    # "new" badge, which would otherwise break the loop seam.
+    hrefs = rec.b.js("[...document.querySelectorAll('nav a[href*=\"scan_\"]')].slice(0, 4).map(a => a.getAttribute('href'))")
+    first, pick = hrefs[0], hrefs[3]
+    for h in (pick, first):
+        rec.b.js(f"location.hash = {json.dumps(h)}")
+        time.sleep(1.2)
+    # The page must hold still between frames: serve it with a frozen page clock and a stub /api/state (see the
+    # masking builder), so the status line reads the same at the start and the end.
+    scan = lambda h: rec.rect(f"document.querySelector('nav a[href={json.dumps(json.dumps(h))[1:-1]}]')")
+    view = "document.getElementById('view')"
     rec.hold(600)
-    rec.move(scan(103), 450)
-    rec.click(navigates=False)
-    rec.hold(600)
-    rec.move(rec.rect(logy), 800)
-    rec.click(navigates=False)                   # log y on: the phonon shoulders appear
-    rec.hold(1100)
-    rec.move(scan(106), 800)
-    rec.click(navigates=False)                   # back to the first scan (log y resets per scan)
-    rec.hold(500)
-    rec.move(p0, 800)
+    rec.move(scan(pick), 850)
+    rec.click(navigates=False)                   # one scan: its elastic line
+    rec.hold(700)
+    rec.move(rec.rect("document.querySelector('a[href=\"#trends\"]')"), 800)
+    rec.click(navigates=False)                   # Trends vs time
+    rec.hold(400)
+    rec.move((800, 560), 450)
+    rec.scroll("end", 1300, el=view)             # the beam and temperature channels across the whole beamtime
+    rec.hold(1200)
+    rec.move(scan(first), 900)
+    rec.click(navigates=False)                   # back to the newest scan
+    rec.scroll(0, 600, el=view)                  # the panel keeps its scroll: back to the top
+    if rec.b.js("!!document.getElementById('pullnow') && !document.getElementById('pullnow').disabled"):
+        rec.move(rec.rect("document.getElementById('pullnow')"), 800)
+        rec.click(navigates=False)               # Pull now: "Pulling from APS...", then back to "Live"
+        rec.hold_until("document.getElementById('pullstate').className.includes('ok')", 600, 6000)
+    rec.move(p0, 700)
 
 
 def run(name, base=None, quality=52):
