@@ -4,12 +4,18 @@
     python -I tools/site_loop.py alpine
     python -I tools/site_loop.py fultz --base http://127.0.0.1:PORT/
     python -I tools/site_loop.py explore URL    # dump menu links + a screenshot to plan a script
+    python -I tools/site_loop.py before URL NAME   # a still of an old site -> design-NAME-before.jpg
     python -I tools/site_loop.py gsc --encode --quality 48   # re-encode the last take only
     python -I tools/site_loop.py gsc --width 960             # smaller output (default 1440x900)
+    python -I tools/site_loop.py billinge                    # the Billinge Group site, desktop
+    python -I tools/site_loop.py billinge_phone --phone      # ... and on a phone: 390x844 CSS px -> 585x1266
+    python -I tools/site_loop.py billinge_phone --phone --encode --width 440   # published size (~2 MB)
 
 Recording takes ~40 s a site; the WebP encode (method 6) takes ~3 min. Keep clips < ~3 MB at 1440.
 The page always lays out at 1280x800 CSS px; --width sets the rasterisation (deviceScaleFactor =
 width/1280), so a wider clip is sharper, not a different layout. Cursor and click ring scale with it.
+--phone lays out at 390x844 CSS px with mobile emulation instead (default output width 585, i.e. 1.5x); a
+phone clip draws no arrow cursor, only the orange ring where a finger taps.
 
 Drives headless Microsoft Edge over the Chrome DevTools Protocol (websocket-client, no
 Playwright). Each frame is a real screenshot; the mouse is moved with real CDP mouse events
@@ -49,6 +55,7 @@ VW, VH = 1280, 800          # browser viewport
 OUT_W = 1440                # output width (16:10 -> 1440x900); set by --width via configure()
 SCALE = OUT_W / VW
 K = OUT_W / 960             # cursor/ring size relative to the original 960px clips
+PHONE = False               # --phone: 390x844 mobile layout, no arrow cursor
 STEP_MS = 80                # duration of one motion frame
 
 # Hide cookie/consent banners without accepting anything.
@@ -114,7 +121,7 @@ class Browser:
         # Lay out at VW x VH CSS px but rasterise straight at the output size, and grab JPEG:
         # PNG encoding inside headless Edge costs ~1 s a frame, JPEG ~0.1 s.
         self.call("Emulation.setDeviceMetricsOverride", width=VW, height=VH,
-                  deviceScaleFactor=SCALE, mobile=False)
+                  deviceScaleFactor=SCALE, mobile=PHONE)
         self.call("Emulation.setFocusEmulationEnabled", enabled=True)
         self.call("Page.bringToFront")
 
@@ -194,10 +201,13 @@ CURSOR = cursor_layer(scale=1.25 * K)
 TIP = (2, 2)
 
 
-def configure(width: int):
+def configure(width: int, phone: bool = False):
     """Set the output width: rasterisation scale, cursor and click-ring size all follow it."""
-    global OUT_W, SCALE, K, CURSOR
-    OUT_W, SCALE, K = width, width / VW, width / 960
+    global OUT_W, SCALE, K, CURSOR, VW, VH, PHONE
+    if phone:
+        VW, VH, PHONE = 390, 844, True
+    OUT_W, SCALE = width, width / VW
+    K = (1280 / VW) * width / 960 * 0.75 if phone else width / 960   # phone: a fingertip-sized ring
     CURSOR = cursor_layer(scale=1.25 * K)
 
 
@@ -270,7 +280,8 @@ class Recorder:
                 d.ellipse([rx - r0, ry - r0, rx + r0, ry + r0], fill=(255, 140, 0, 120))
             im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
             self.ring = (cx, cy, age + 1) if age < 5 else None
-        im.paste(CURSOR, (int(round(self.x * SCALE - TIP[0])), int(round(self.y * SCALE - TIP[1]))), CURSOR)
+        if not PHONE:
+            im.paste(CURSOR, (int(round(self.x * SCALE - TIP[0])), int(round(self.y * SCALE - TIP[1]))), CURSOR)
         if self.frames and ImageChops.difference(im, self.frames[-1][0]).getbbox() is None:
             self.frames[-1][1] += dur
         else:
@@ -307,7 +318,8 @@ class Recorder:
             self.b.mouse("mouseMoved", self.x, self.y)
             self.capture()
 
-    def click(self, navigates=True):
+    def click(self, navigates=True, show_after=True):
+        """show_after=False: leave the first frame after a navigation to the caller (e.g. a replayed intro animation)."""
         log('click', len(self.frames))
         self.ring = (self.x, self.y, 0)
         self.capture()
@@ -320,7 +332,16 @@ class Recorder:
             self.settle(pause=0.8)
         else:
             time.sleep(0.6)                      # in-page click: let the view redraw
-        self.capture()
+        if show_after:
+            self.capture()
+
+    def type(self, text, ms_per_key=110):
+        """Type into the focused field one key at a time (only for filter boxes on Kyle's own sites; never a form)."""
+        log('type', len(self.frames))
+        for ch in text:
+            self.b.call("Input.insertText", text=ch)
+            time.sleep(0.05)
+            self.capture(ms_per_key)
 
     def scroll(self, to_y, ms=1400, el=None):
         """Scroll the window, or the element `el` (a JS expression) when the page scrolls a panel instead."""
@@ -370,7 +391,11 @@ class Recorder:
         else:
             print(f"  WARNING: last frame != first frame ({changed} px differ, bbox {diff.point(lambda v: 255 if v > 15 else 0).getbbox()})")
         ims = [f[0] for f in frames]
+        if ims[0].size[0] != OUT_W:             # --encode --width W: re-encode a take at a smaller size
+            h = round(ims[0].size[1] * OUT_W / ims[0].size[0])
+            ims = [im.resize((OUT_W, h), Image.LANCZOS) for im in ims]
         durs = [int(f[1]) for f in frames]
+        name = name.replace("_", "-")
         out = IMG / f"design-{name}-loop.webp"
         ims[0].save(out, save_all=True, append_images=ims[1:], duration=durs, loop=0,
                     quality=quality, method=6, minimize_size=True, allow_mixed=True)
@@ -521,6 +546,110 @@ def beamline(rec: Recorder, base=None):
     rec.move(p0, 700)
 
 
+BILLINGE = "https://kylehunady.github.io/billinge-group-website/"
+
+
+def billinge_logo(rec: Recorder, t=None):
+    """The Home band logo is an <img> of a SMIL SVG that plays once (1.5 s) on load, which a screenshot loop cannot
+    seek. Swap it for the same SVG inlined (same box, same white filter) and pause it: t=None plays the sweep frame by
+    frame on camera, t=1.5 parks it on the finished logo (the clip's first frame, so the loop closes)."""
+    rec.b.js("""(async () => { if (document.querySelector('.band .bg-logo svg')) return true;
+        const img = document.querySelector('.band .bg-logo img'); const cs = getComputedStyle(img);
+        const w = cs.width, f = cs.filter;
+        const box = document.createElement('div'); box.innerHTML = await (await fetch(img.currentSrc || img.src)).text();
+        const svg = box.querySelector('svg'); svg.style.cssText = `display:block;width:${w};height:auto;filter:${f}`;
+        img.closest('picture').replaceChildren(svg); svg.pauseAnimations(); return true; })()""")
+    times = [t] if t is not None else [i * 0.06 for i in range(26)] + [1.5]
+    for tt in times:
+        rec.b.js(f"""new Promise(r => {{ const s = document.querySelector('.band .bg-logo svg'); s.setCurrentTime({tt});
+            requestAnimationFrame(() => requestAnimationFrame(r)); }})""")
+        if t is None:
+            rec.capture(60)
+
+
+@script
+def billinge(rec: Recorder, base=None):
+    """Billinge Group site (desktop): Research cards, a People pop-up, a Publications filter, then Home, where the
+    logo's seam sweeps up as it does for a visitor arriving."""
+    home = (base or BILLINGE).rstrip("/") + "/"
+    nav = lambda t: rec.rect(link(t, "header nav"))
+    p0 = (1120, 300)
+    rec.x, rec.y = p0
+    rec.goto(home + "index.html")
+    billinge_logo(rec, 1.5)
+    rec.hold(900)
+    rec.move(nav("research"), 800)
+    rec.hold(250)
+    rec.click()                                  # -> research.html: the area cards
+    rec.move((1120, 560), 500)
+    rec.scroll(620, 1400)
+    rec.hold(900)
+    rec.move(nav("people"), 800)
+    rec.hold(200)
+    rec.click()                                  # -> people.html
+    rec.move((1120, 560), 400)
+    card = "[...document.querySelectorAll('button.who')][0]"
+    y = rec.b.js(f"({card}).getBoundingClientRect().top + scrollY") - 260
+    rec.scroll(y, 1300)
+    rec.hold(300)
+    rec.move(rec.rect(card), 700)
+    rec.hold(250)
+    rec.click(navigates=False)                   # the pop-up
+    rec.hold(1800)
+    rec.move(rec.rect("document.querySelector('dialog.bio .bio-close')"), 700)
+    rec.click(navigates=False)
+    rec.hold(300)
+    rec.move(nav("publications"), 900)
+    rec.hold(200)
+    rec.click()                                  # -> publications.html
+    rec.move(rec.rect("document.querySelector('input.filter')"), 700)
+    rec.click(navigates=False)
+    rec.type("perovskite")                       # the list filters as you type (9 papers)
+    rec.hold(1400)
+    rec.move(nav("home"), 900)
+    rec.hold(200)
+    rec.click(show_after=False)                  # -> Home: the logo sweep, then the opening frame
+    billinge_logo(rec)
+    rec.hold(500)
+    rec.move(p0, 800)
+    rec.hold(300)
+
+
+@script
+def billinge_phone(rec: Recorder, base=None):
+    """Billinge Group site on a phone (--phone): the stacked Home page, the 3x2 menu, a People pop-up, back to Home."""
+    home = (base or BILLINGE).rstrip("/") + "/"
+    nav = lambda t: rec.rect(link(t, "header nav"))
+    p0 = (195, 700)
+    rec.x, rec.y = p0
+    rec.goto(home + "index.html")
+    billinge_logo(rec, 1.5)
+    rec.hold(1000)
+    rec.scroll(1100, 1800)
+    rec.hold(900)
+    rec.scroll(0, 1200)
+    rec.hold(300)
+    rec.move(nav("people"), 300)
+    rec.click()                                  # -> people.html
+    rec.hold(500)
+    card = "[...document.querySelectorAll('button.who')][1]"
+    y = rec.b.js(f"({card}).getBoundingClientRect().top + scrollY") - 300
+    rec.scroll(y, 1800)
+    rec.hold(400)
+    rec.move(rec.rect(card), 300)
+    rec.click(navigates=False)                   # the pop-up
+    rec.hold(2000)
+    rec.move(rec.rect("document.querySelector('dialog.bio .bio-close')"), 300)
+    rec.click(navigates=False)
+    rec.hold(300)
+    rec.scroll(0, 1400)
+    rec.move(nav("home"), 300)
+    rec.click(show_after=False)                  # -> Home: the logo sweep
+    billinge_logo(rec)
+    rec.move(p0, 300)
+    rec.hold(400)
+
+
 def run(name, base=None, quality=52):
     b = Browser()
     try:
@@ -530,6 +659,20 @@ def run(name, base=None, quality=52):
     finally:
         b.close()
     rec.save(name, quality)
+
+
+def before(url, name):
+    """A still of an old site at the clips' frame (1280x800 CSS px, top of the page, banners hidden, no cursor)
+    -> assets/img/design-<name>-before.jpg."""
+    b = Browser()
+    try:
+        rec = Recorder(b)
+        rec.goto(url)
+        out = IMG / f"design-{name}-before.jpg"
+        b.shot().save(out, quality=84, optimize=True, progressive=True)
+        print(f"  {out.name}: {out.stat().st_size / 1e3:.0f} kB")
+    finally:
+        b.close()
 
 
 def explore(url):
@@ -554,15 +697,19 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("site", help="explore | " + " | ".join(SCRIPTS) if SCRIPTS else "site")
     ap.add_argument("url", nargs="?")
+    ap.add_argument("name", nargs="?", help="before: the design-<name>-before.jpg name")
     ap.add_argument("--base", help="base URL for a locally served site (fultz)")
     ap.add_argument("--encode", action="store_true", help="re-encode the last recording only")
     ap.add_argument("--quality", type=int, default=52, help="WebP quality (default 52)")
-    ap.add_argument("--width", type=int, default=1440, help="output width in px, 16:10 (default 1440)")
+    ap.add_argument("--width", type=int, help="output width in px (default 1440 at 16:10; 585 with --phone)")
+    ap.add_argument("--phone", action="store_true", help="390x844 mobile layout (billinge_phone)")
     a = ap.parse_args()
-    configure(a.width)
+    configure(a.width or (585 if a.phone else 1440), a.phone)
     if a.encode:
         Recorder.load(a.site).save(a.site, a.quality)
     elif a.site == "explore":
         explore(a.url)
+    elif a.site == "before":                     # before URL NAME
+        before(a.url, a.name)
     else:
         run(a.site, a.base, a.quality)

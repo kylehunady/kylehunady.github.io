@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design · Kyle Hunady</title>
-<meta name="description" content="Logos and websites for groups I’m part of.">
+<meta name="description" content="Logos and websites, mostly for groups I’m part of.">
 <link rel="canonical" href="https://kylehunady.github.io/design.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kylehunady.github.io/design.html">
 <meta property="og:title" content="Design · Kyle Hunady">
-<meta property="og:description" content="Logos and websites for groups I’m part of.">
+<meta property="og:description" content="Logos and websites, mostly for groups I’m part of.">
 <meta property="og:image" content="https://kylehunady.github.io/assets/img/og-card.png?v=20261201d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
@@ -111,6 +111,18 @@
         <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-fultz-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-fultz-loop.webp" alt="The Fultz Group site, clicking through its menu: a blue header with the menu, and a row of six research highlights." width="960" height="600" loading="lazy"></picture></div>
       </figure>
     </article>
+    <article class="bcitem design" id="billinge">
+      <div class="bcitem__year">2026</div>
+      <div><h2 class="bcitem__name">Billinge Group</h2>
+        <div class="bcitem__kind">Website (proposed redesign)</div>
+        <p>A proposed site for Simon Billinge’s research group at UC Santa Barbara. It replaces the group’s two older sites with one, and it rebuilds itself every night from the group’s database, so people, papers and talks stay current without anyone editing a page.</p>
+        <p class="design__links"><a href="https://kylehunady.github.io/billinge-group-website/" target="_blank" rel="noreferrer">Live site</a> · <a href="https://github.com/kylehunady/billinge-group-website" target="_blank" rel="noreferrer">Source</a></p></div>
+      <figure class="bcitem__media design__pair">
+        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-billinge-before.jpg" alt="The WordPress site before: a menu bar, a faded Columbia skyline banner with the group name, a paragraph of text and a list of research essays." width="1440" height="900" loading="lazy"><img class="design__shot2" src="assets/img/design-billinge-gh-before.jpg" alt="The second older site: a row of grey icon links over a large spaced-out title and a New York skyline photo." width="1440" height="900" loading="lazy"><p class="design__cap">The two sites it replaces, December 2026: thebillingegroup.com (WordPress, top) and billingegroup.github.io.</p></div>
+        <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-billinge-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-billinge-loop.webp" alt="The Billinge Group site, clicking through its menu: research area cards, a member’s pop-up on People, the publication list filtered as a word is typed, and back on Home the logo’s seam sweeps up once." width="960" height="600" loading="lazy"></picture>
+          <picture class="design__phone"><source srcset="assets/img/design-billinge-phone-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-billinge-phone-loop.webp" alt="The same site on a phone: the menu as a three-by-two grid, the Home page stacked in one column, a member’s pop-up on People, and the logo animation on Home." width="440" height="952" loading="lazy"></picture></div>
+      </figure>
+    </article>
     <article class="bcitem design" id="beamline">
       <div class="bcitem__year">2026</div>
       <div><h2 class="bcitem__name">Beamline data viewer</h2>
@@ -141,6 +153,10 @@
   .design__links { font-size: 0.85rem; margin-top: 0.4rem; }
   .bcitem__media .design__logo { margin-top: 0.8rem; max-width: 16rem; border-radius: 0; }
   .bcitem__media .design__logo--square { margin-top: 0; max-width: 12rem; }
+  .design__pair .design__shot2 { margin-top: 0.8rem; }
+  /* Billinge: the phone clip sits under the desktop one, at about a phone's width on screen */
+  .bcitem__media .design__phone img { width: 11rem; margin-top: 0.8rem; border: 1px solid var(--rule); border-radius: 0.9rem; }
+  @media (max-width: 700px) { .bcitem__media .design__phone img { margin-inline: auto; } }
 </style>
 
 <footer>
