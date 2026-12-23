@@ -279,7 +279,7 @@
           (dv < 0 ? '  ·  the liquid is denser than the crystal' : '') + '  ·  ' + VIEWHINT;
       }
       function draw() { vS.draw(); vL.draw(); }
-      function full() { caps(); draw(); }
+      function full() { if (root.dataset.brief == null) caps(); draw(); }   // data-brief: temperature on the pane is enough
       function frame(ts) { if (running && visible && ts - last > 40) { last = ts; F++; draw(); } requestAnimationFrame(frame); }
       pick.addEventListener('change', full);
       play.addEventListener('click', function () { running = !running; play.textContent = running ? 'Pause' : 'Play'; });
@@ -401,7 +401,7 @@
           over: function (c, P, s, g) {
             var fr = r.J.frac_crystal[r.J.shown[s.f]];
             c.fillStyle = WHITE; c.textAlign = 'left'; c.font = '11px "IBM Plex Mono", monospace';
-            c.fillText(r.J.T + ' K  ·  ' + Math.round(fr * 100) + ' % crystal-like  ·  ' + (r.J.verdict === 'GROW' ? 'the crystal grows' : 'the crystal melts'), 10, 15);
+            c.fillText(r.J.T + ' K  ·  ' + (r.J.verdict === 'GROW' ? 'the crystal grows' : 'the crystal melts') + (g.w > 420 ? '  ·  ' + Math.round(fr * 100) + '% crystal-like' : ''), 10, 15);
           }
         });
       });
@@ -465,7 +465,7 @@
    * v = 0 (report 002 tm_mace). Drawn only where it agrees with the model T_m in TABLE to 10 K; Bi's T_m comes from
    * a finer ladder of short runs that is not drawn. Hover a dot for its run. */
   var VCOL = { GROW: GOLD, MELT: BLUE, QUIET: INK, invalid: 'rgba(242,243,240,0.35)' },
-      VWORD = { GROW: 'the crystal grows', MELT: 'the crystal melts', QUIET: 'no clear motion', invalid: 'failed a start-up check, not used' };
+      VWORD = { GROW: 'the crystal grows', MELT: 'the crystal melts', QUIET: 'moved too little to call', invalid: 'failed a start-up check, not used' };
   function zeroCross(rows) {
     var by = {};
     rows.forEach(function (q) { if (q.cls !== 'invalid') (by[q.T] = by[q.T] || []).push(q.v); });
@@ -506,7 +506,7 @@
     c.textAlign = 'left'; c.fillStyle = INK; c.fillText('grows ↑', a.L + 4, a.T + 12); c.fillText('melts ↓', a.L + 4, g.h - a.B - 5);
     if (big) {
       c.textAlign = 'left'; c.fillStyle = 'rgba(242,243,240,0.75)'; c.fillText('measured', a.X(r.Tx) + 4, g.h - a.B - 18);
-      if (r.Tmtp) { c.fillStyle = LILAC; c.fillText('fitted MTP', a.X(r.Tmtp) - 64, a.T + 26); }
+      if (r.Tmtp) { c.fillStyle = LILAC; c.textAlign = 'right'; c.fillText('Bernal-Choban', a.X(r.Tmtp) - 5, a.T + 26); c.textAlign = 'left'; }
     }
     return { hit: hit, z: ok ? z : null };
   }
@@ -523,7 +523,7 @@
   function vt(root) {
     var cvs = root.querySelectorAll('canvas.m-vt'), out = $(root, '.fig-out');
     getJ(root.dataset.src).then(function (J) {
-      var H = {}, idle = function () { return 'Hover a dot to see its run. The white line joins the seed averages on either side of zero; × marks v = 0.'; };
+      var H = {}, idle = function () { return 'Hover or tap a dot to see its run.'; };
       function draw() { Array.prototype.forEach.call(cvs, function (cv) { H[cv.dataset.el] = vtPanel(cv, cv.dataset.el, J.vt[cv.dataset.el] || [], cv.classList.contains('m-big')).hit; }); }
       Array.prototype.forEach.call(cvs, function (cv) { hover(cv, function () { return H[cv.dataset.el] || []; }, out, runText(cv.dataset.el), idle); });
       onResize(draw); draw(); out.textContent = idle();

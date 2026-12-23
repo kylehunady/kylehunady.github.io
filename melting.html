@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261223e">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223f">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Entropy of melting with a downloaded force field","description":"Can MACE-OMAT-0, a pretrained interatomic potential, reproduce the entropy of melting? A comparison with fitted potentials and with experiment.","url":"https://kylehunady.github.io/melting.html","image":"https://kylehunady.github.io/assets/img/proj-melting.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kylehunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kylehunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Entropy of melting", "item": "https://kylehunady.github.io/melting.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -65,13 +65,53 @@
   <div class="container">
 
     <div class="intro2 intro2--plain" id="status">
-      <figure><img src="assets/img/proj-melting.jpg" alt="Two simulated slabs of lead, half crystal and half liquid: at 590 K the crystal grows, at 663 K it melts" width="900" height="562"><figcaption>Simulated lead, half crystal (gold) and half liquid (blue). The crystal grows at 590 K and melts at 663 K.</figcaption></figure>
+      <div class="fig fig--bare" data-melt="cells" data-src="assets/data/melt-cells.json" data-brief>
+        <div class="melt3d" style="--n:2;--nm:2;--h:15rem">
+          <figure><canvas role="img" class="m-cs" aria-label="Simulated crystal cell with vibrating atoms"></canvas><figcaption class="m-capS" hidden></figcaption></figure>
+          <figure><canvas role="img" class="m-cl" aria-label="Simulated liquid cell with atoms moving freely"></canvas><figcaption class="m-capL" hidden></figcaption></figure>
+        </div>
+        <div class="fig-out" aria-live="polite" hidden></div>
+        <div class="fig-controls">
+          <label>Element <select class="m-el"><option value="Pb">Lead</option><option value="Ge">Germanium</option></select></label>
+          <button class="btn m-play" type="button">Pause</button>
+        </div>
+        <p class="cap">A crystal and its liquid, replayed from my simulations.</p>
+      </div>
       <div>
-        <p>A liquid has more entropy than its crystal, and the difference at the melting point is the entropy of melting. Camille Bernal-Choban computed it in a Caltech thesis using machine-learned potentials fitted to each element [<a href="https://doi.org/10.1038/s43246-024-00695-x" target="_blank" rel="noreferrer">Bernal-Choban et al. 2024</a>]. The fitting takes many quantum-mechanical calculations, and they have to be repeated for every new element.</p>
-        <p>I wanted to know whether a pretrained potential could replace that step. I am repeating the workflow with MACE-OMAT-0, which anyone can download, and comparing the results with Bernal-Choban’s and with experiment. To find a melting point, I simulate a crystal and its liquid side by side and look for the temperature where neither one grows.</p>
-        <p>So far the agreement is partial. The entropies of fusion of germanium, silicon, and bismuth fall within 4% of experiment (bismuth’s with a large uncertainty), but mostly because two errors cancel. The model underestimates both the latent heat and the melting point by about the same fraction, and the melting points are 32% too low for germanium, 14% for silicon, and 18% for bismuth. Lead’s melting point is within 2%, but its entropy is 26% too high, against 8% for the fitted potential. I could not test tin, because its crystal loses its structure in the model well below the melting point.</p>
+        <p>A liquid has more entropy than its crystal, and the difference at the melting point is the entropy of melting. Camille Bernal-Choban computed it in a Caltech thesis using machine-learned potentials fitted to each element [<a href="https://doi.org/10.1038/s43246-024-00695-x" target="_blank" rel="noreferrer">Bernal-Choban et al. 2024</a>].</p>
+        <p>Fitting a potential takes many quantum-mechanical calculations for every new element. I am repeating the workflow with MACE-OMAT-0, a pretrained potential that anyone can download, to see how close it comes without that step.</p>
       </div>
     </div>
+
+    <h2 id="tm">Finding the melting point of lead</h2>
+
+    <p>I start with a box that is half crystal and half liquid and hold it at one temperature [<a href="https://doi.org/10.1103/PhysRevB.49.3109" target="_blank" rel="noreferrer">Morris et al. 1994</a>]. If the crystal grows, the box is below the model’s melting point. If it melts, the box is above it.</p>
+
+    <div class="fig" data-melt="coex" data-src="assets/data/melt-coex.json">
+      <canvas role="img" class="m-slab" aria-label="Lead slab at 590 K in 3-D, crystal-like atoms gold and liquid-like atoms blue; the crystal region widens"></canvas>
+      <canvas role="img" class="m-slab" aria-label="Lead slab at 663 K in 3-D; the crystal region shrinks to nothing"></canvas>
+      <canvas role="img" class="m-frac plot plot--short" aria-label="Fraction of crystal-like atoms against time at 590 K and 663 K"></canvas>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Crystal-like atom</span><span><i style="background:var(--steel)"></i>Liquid-like atom</span></div>
+      <div class="fig-out" aria-live="polite" hidden></div>
+      <div class="fig-controls">
+        <label>Time <input class="m-t" type="range" min="0" max="82" step="0.1" value="0"></label>
+        <button class="btn m-play" type="button">Pause</button>
+      </div>
+      <p class="cap"><span class="tag-model">simulation</span>1,024 lead atoms at two temperatures. The crystal grows at 590 K and is gone within 47 ps at 663 K.</p>
+    </div>
+
+    <p>Each run gives the speed of the boundary between crystal and liquid. I repeated it at temperatures closer and closer together until the speed changed sign, which puts the melting point of the model at 611 ± 3 K. The measured value is 601 K.</p>
+
+    <div class="fig" data-melt="vt" data-src="assets/data/melt-extra.json">
+      <canvas role="img" class="m-vt m-big plot plot--tall" data-el="Pb" aria-label="Interface velocity against temperature for every lead slab run, crossing zero at 611 K"></canvas>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Crystal grows</span><span><i style="background:var(--steel)"></i>Crystal melts</span><span><i style="background:rgba(242,243,240,0.55)"></i>Moved too little to call</span></div>
+      <div class="fig-out" aria-live="polite"></div>
+      <p class="cap"><span class="tag-model">simulation</span>Every temperature I tried for lead. Each dot is one run, and the × marks where the boundary stops moving. The open circle failed a start-up check and is not used.</p>
+    </div>
+
+    <h2 id="results">How it compares</h2>
+
+    <p>The entropy of melting is the latent heat divided by the melting point. For germanium, silicon, and bismuth it falls within 4% of experiment (bismuth’s with a large uncertainty), but mostly because the model underestimates both by about the same fraction. Lead’s melting point is within 2%, but its entropy is 26% too high, against 8% for the fitted potential.</p>
 
     <div class="fig" data-melt="answer">
       <div class="legend melt-key"><span><i class="k-exp"></i>Experiment (dashed line)</span><span><i class="k-her"></i>Bernal-Choban, fitted potential (thesis)</span><span><i class="k-us"></i>MACE-OMAT-0, pretrained (this project)</span></div>
@@ -82,8 +122,10 @@
       </div>
       <div class="fig-out" aria-live="polite" hidden></div>
       <div class="tablewrap m-tab" hidden></div>
-      <p class="cap"><span class="tag-data">data</span>Melting point and entropy of fusion as percent differences from experiment, and the electronic part of the entropy, where the only reference is the thesis value from density functional theory. White bars are MACE’s uncertainties, and the open circle (bismuth) is preliminary.</p>
+      <p class="cap"><span class="tag-data">data</span>Percent difference from experiment for each element, and the electronic part of the entropy, which can only be compared with the thesis. White bars are MACE’s uncertainties, and the open circle (bismuth) is preliminary.</p>
     </div>
+
+    <p>I could not test tin, because its crystal loses its structure in the model well below the melting point. Lithium is next. Its crystal stays intact in the model at the measured melting point, but I have not yet found the temperature where it melts.</p>
 
     <div class="next-links next-links--one"><a href="automation.html">Next: Literature workflow →</a></div>
   </div>
@@ -100,6 +142,6 @@
 </footer>
 
 <script src="assets/js/site.js?v=20261202s"></script>
-<script src="assets/js/melt.js?v=20261223b"></script>
+<script src="assets/js/melt.js?v=20261223c"></script>
 </body>
 </html>
