@@ -57,7 +57,7 @@
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Code</li></ol></div><!-- /crumbs -->
     <p class="header__eyebrow">2020–2026</p>
     <h1>Code</h1>
-    <p class="header__line">Small repositories, each written to fill a gap in a tool I was using. My larger projects have their own pages, including <a href="automation.html">tools for keeping up with research papers</a>.</p>
+    <p class="header__line">Small repositories, most written to fill a gap in a tool I was using. My larger projects have their own pages, including <a href="automation.html">tools for keeping up with research papers</a>.</p>
   </div>
 </header>
 
@@ -101,8 +101,8 @@
     <article class="bcitem bcitem--media" id="walk-or-run-mta">
       <div class="bcitem__year">2026</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kylehunady/walk-or-run-mta" target="_blank" rel="noreferrer">walk-or-run-mta<svg aria-hidden="true"><use href="#i-github"/></svg></a></h2>
-        <div class="bcitem__kind">ESP32-C3 and an OLED screen (C)</div>
-        <p>New York City publishes live subway arrivals as a <a href="https://gtfs.org/documentation/realtime/reference/" target="_blank" rel="noreferrer">GTFS-realtime</a> feed, the same public format most transit agencies use. A small ESP32-C3 board reads that feed over Wi-Fi and shows the next trains at my two stations on a 128x64 screen, so I know whether to run.</p></div>
+        <div class="bcitem__kind">ESP32-C3 firmware (C++) and an OLED screen</div>
+        <p>A friend wanted a small display of New York subway arrivals. The projects I found ran on a Raspberry Pi or another full computer, so I wrote one for the ESP32-C3, a much smaller and cheaper microcontroller board. The difficulty is memory. The city publishes arrivals as a <a href="https://gtfs.org/documentation/realtime/reference/" target="_blank" rel="noreferrer">GTFS-realtime</a> feed in a compact binary format, protobuf, and the feed for the numbered lines is over 200 KB. The chip has <a href="https://www.espressif.com/en/products/socs/esp32-c3" target="_blank" rel="noreferrer">400 KB of memory</a> for everything it does. My firmware decodes the feed with <a href="https://jpa.kapsi.fi/nanopb/" target="_blank" rel="noreferrer">nanopb</a> as it arrives over Wi-Fi and keeps only the trains for the chosen stops, so it never has to hold the whole file. The stations are set from a phone.</p></div>
       <figure class="bcitem__media">
         <picture><source srcset="assets/img/proj-subway-poster.jpg?v=20261123a" media="(prefers-reduced-motion: reduce)"><img src="assets/img/proj-subway-anim.webp?v=20261223" alt="The display in its case, showing the next trains in each direction." width="672" height="420" loading="lazy"></picture>
       </figure>
