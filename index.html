@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261212a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kyle Hunady","url":"https://kylehunady.github.io/",
  "jobTitle":"PhD candidate, Materials Science","affiliation":{"@type":"CollegeOrUniversity","name":"California Institute of Technology"},
@@ -34,6 +34,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a class="nav__name" href="#top" data-nav="top">Kyle Hunady</a>
+  <a href="#about" data-nav="about">About</a>
+  <a href="#research" data-nav="research">Research</a>
+  <a href="#projects" data-nav="projects">Projects</a>
+  <a class="nav__wide" href="#outreach" data-nav="outreach">Leadership</a>
+  <a class="nav__resume" href="assets/Kyle_Hunady_Resume.pdf">Resume</a>
+  <a href="#contact" data-nav="contact">Contact</a>
+</nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
@@ -61,27 +70,18 @@
     <p class="header__role">Caltech · Brent Fultz group</p>
     <p class="header__line">I study the thermodynamics of alloys and work with JPL on a compact Mössbauer spectrometer for planetary exploration.</p>
 
-    <div class="cta"><a href="assets/Kyle_Hunady_Resume.pdf" class="btn" download>Resume (PDF)</a> <button type="button" class="btn btn-primary js-copy" data-copy="khunady@caltech.edu">khunady@caltech.edu</button></div>
+    <div class="cta"><a href="#projects" class="btn btn-primary">See my projects</a> <a href="assets/Kyle_Hunady_Resume.pdf" class="btn" download>Resume (PDF)</a> <button type="button" class="btn js-copy" data-copy="khunady@caltech.edu">khunady@caltech.edu</button></div>
 
     <div class="header__socials"><a href="https://github.com/kylehunady" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg><use href="#i-github"/></svg></a><a href="https://scholar.google.com/citations?user=4lMODJgAAAAJ" target="_blank" rel="noreferrer" aria-label="Google Scholar" title="Google Scholar"><svg><use href="#i-scholar"/></svg></a><a href="https://orcid.org/0000-0001-8364-786X" target="_blank" rel="noreferrer" aria-label="ORCID" title="ORCID"><svg><use href="#i-orcid"/></svg></a><a href="https://www.linkedin.com/in/kylehunady/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg><use href="#i-linkedin"/></svg></a></div>
 
   </div>
 </header>
 
-<nav aria-label="Sections">
-  <a href="#top" data-nav="top" aria-label="Home" title="Home"><svg><use href="#i-home"/></svg></a>
-  <a href="#about" data-nav="about" aria-label="About" title="About"><svg><use href="#i-user"/></svg></a>
-  <a href="#research" data-nav="research" aria-label="Research" title="Research"><svg><use href="#i-flask"/></svg></a>
-  <a href="#projects" data-nav="projects" aria-label="Projects" title="Projects"><svg><use href="#i-grid"/></svg></a>
-  <a href="#outreach" data-nav="outreach" aria-label="Leadership and service" title="Leadership and service"><svg><use href="#i-users"/></svg></a>
-  <a href="#contact" data-nav="contact" aria-label="Contact" title="Contact"><svg><use href="#i-mail"/></svg></a>
-</nav>
-
 <main id="main">
 <!-- ============================================================ about ==== -->
 <section id="about">
   <h2>About</h2>
-  <div class="container about__content"><p>I’m an optimization nerd. I like understanding how things work and finding ways to make them better. At Caltech I combine experiments and atomistic modeling to study thermodynamic stability in high-entropy alloys. With JPL, I use physical modeling and bench testing to improve a spectrometer for planetary exploration. I also help lead several student organizations that give people chances to connect and learn.</p>
+  <div class="container about__content"><p>I’m an optimization nerd. I like understanding how things work and finding ways to make them better. At Caltech I combine calorimetry and atomistic modeling to study thermodynamic stability in high-entropy alloys. With JPL, I use physical modeling and bench testing to improve the spectral resolution of a compact spectrometer for planetary exploration. I also help lead several student organizations that give people chances to connect and learn.</p>
     <p>I finish my PhD in Winter 2027 and am looking for industry roles in materials R&amp;D, scientific instrumentation, or test engineering.</p>
     <div class="edu">
       <a class="edu__item" href="https://www.caltech.edu" target="_blank" rel="noreferrer"><img src="assets/img/logos/caltech-c.png" alt="Caltech logo" width="192" height="192" loading="lazy"><span><b>Caltech</b><span>Ph.D., Materials Science</span><span>2022–Winter 2027 (expected)</span></span></a>
@@ -97,7 +97,7 @@
       <div class="thread__img"><img src="assets/img/proj-spectrometer.jpg" alt="The miniaturized Mössbauer spectrometer prototype on the bench" width="900" height="562" loading="lazy"></div>
       <div><div class="thread__tag">Planetary instrumentation · Caltech and JPL · 2022–</div>
         <h3 class="thread__title"><a href="instrument.html">Miniaturized Mössbauer spectrometer</a></h3>
-        <p>I work with JPL on a NASA PICASSO prototype that combines backscatter Mössbauer spectroscopy with X-ray fluorescence to identify iron-bearing minerals and a rock’s composition in place. My part is working out what limits the spectra: how wide the lines get and how long a measurement takes. I measured the piezo drive’s motion with a laser vibrometer, compared sensors for its feedback loop, debugged the counting electronics, and use a Monte Carlo model of photon paths to compare detector layouts.</p>
+        <p>A compact instrument that measures the elemental composition of a rock and identifies its iron-bearing minerals directly from the surface, developed with JPL under NASA’s PICASSO program. My work focuses on the factors that limit spectral resolution and measurement time. I characterized the motion of the piezoelectric drive with laser Doppler vibrometry, evaluated sensors for feedback control, debugged the photon-counting electronics, and developed a Monte Carlo model to compare instrument geometries.</p>
         <div class="project__links"><span class="chip--state">Paper in preparation</span><span class="project__more">Project page →</span></div>
       </div>
     </article>
@@ -105,7 +105,7 @@
       <div class="thread__img"><img src="assets/img/proj-calorimetry.jpg" alt="A calorimetry sample platform" width="900" height="562" loading="lazy"></div>
       <div><div class="thread__tag">Alloy thermodynamics · Caltech · 2022–</div>
         <h3 class="thread__title"><a href="entropy.html">How high is the entropy of a high-entropy alloy?</a></h3>
-        <p>High-entropy alloys are often described with a simple assumption, that mixing more elements increases entropy. I tested how well that holds by making alloys with and without aluminum, measuring their heat capacity from 2 to 400&nbsp;K, and comparing with atomistic models. In the alloys I studied, adding aluminum lowered the measured entropy even though ideal mixing says it should rise. The project page works through where that difference comes from and what the usual approximation leaves out.</p>
+        <p>Adding another element to an alloy can increase its ideal configurational entropy while reducing other contributions to the total. To see how aluminum affects that balance, I made transition-metal alloys with and without it, measured their heat capacities from 2 to 400&nbsp;K, and compared the results with atomistic models. In the alloys I studied, adding aluminum lowered the measured entropy, although the ideal mixing estimate rises.</p>
         <div class="project__links"><span class="chip--state">Acta Materialia, 2026</span><span class="project__more">Project page →</span></div>
       </div>
     </article>
@@ -132,81 +132,64 @@
 <section id="projects">
   <h2>Projects</h2>
   <div class="container">
-
-    <div class="proj-run">
-      <h3 class="proj-run__label">Supporting studies and tools</h3>
-      <div class="projects__grid">
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="melt"><img src="assets/img/proj-melting.jpg?v=20261122b" alt="" width="900" height="562" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Machine-learned potentials · Caltech, 2026</div>
-            <h4 class="project__title"><a href="melting.html">Entropy of melting with a downloaded force field</a></h4>
-            <p>Testing whether a downloadable machine-learned potential gets the entropy of melting right.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="lit" data-strip="assets/img/proj-literature-strip.jpg?v=20261122"><img src="assets/img/proj-literature.jpg" alt="" width="1252" height="772" loading="lazy"><div class="lit-prompt" aria-hidden="true"><div class="lit-prompt__run is-shown"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">how do GRCop-42 and GRCop-84 compare for additively manufactured rocket combustion chambers?</span><span class="lit-prompt__st" data-count="23"><span class="lit-prompt__ok">&#x2713;</span> 23 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">curate 30 papers on miniaturized M&#xF6;ssbauer and XRF; report on possible improvements to our own system</span><span class="lit-prompt__st" data-count="52"><span class="lit-prompt__ok">&#x2713;</span> 52 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">where does a measured entropy drop on adding Al to high-entropy alloys sit in the HEA literature?</span><span class="lit-prompt__st" data-count="50"><span class="lit-prompt__ok">&#x2713;</span> 50 papers read &#xB7; report written</span></div></div></div>
-          <div class="project__body"><div class="project__tag">Research tools · 2026</div>
-            <h4 class="project__title"><a href="automation.html">Getting up to speed on a question with Claude Code</a></h4>
-            <p>Claude Code tools that find papers, read them and write a report with sources.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-      </div>
+    <div class="projects__grid">
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="melt"><img src="assets/img/proj-melting.jpg?v=20261122b" alt="" width="900" height="562" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Machine-learned potentials · Caltech, 2026</div>
+          <h3 class="project__title"><a href="melting.html">Entropy of melting with a downloaded force field</a></h3>
+          <p>How well a pretrained machine-learned potential reproduces the entropy of melting, compared with experiment and with potentials fitted to each element.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="lit" data-strip="assets/img/proj-literature-strip.jpg?v=20261122"><img src="assets/img/proj-literature.jpg" alt="" width="1252" height="772" loading="lazy"><div class="lit-prompt" aria-hidden="true"><div class="lit-prompt__run is-shown"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">how do GRCop-42 and GRCop-84 compare for additively manufactured rocket combustion chambers?</span><span class="lit-prompt__st" data-count="23"><span class="lit-prompt__ok">&#x2713;</span> 23 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">curate 30 papers on miniaturized M&#xF6;ssbauer and XRF; report on possible improvements to our own system</span><span class="lit-prompt__st" data-count="52"><span class="lit-prompt__ok">&#x2713;</span> 52 papers read &#xB7; report written</span></div><div class="lit-prompt__run"><span class="lit-prompt__p">&#x276F;</span> <b class="lit-prompt__cmd" data-type="45">/lit-fetch</b> <span data-type="20">where does a measured entropy drop on adding Al to high-entropy alloys sit in the HEA literature?</span><span class="lit-prompt__st" data-count="50"><span class="lit-prompt__ok">&#x2713;</span> 50 papers read &#xB7; report written</span></div></div></div>
+        <div class="project__body"><div class="project__tag">Research tools · 2026</div>
+          <h3 class="project__title"><a href="automation.html">Getting up to speed on a question with Claude Code</a></h3>
+          <p>Claude Code tools that find papers, read them, and write a report that cites its sources.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb"><img src="assets/img/proj-battery-diagram.jpg" alt="" width="1200" height="750" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Battery materials · Georgia Tech, 2019–2022</div>
+          <h3 class="project__title"><a href="battery.html">Solid electrolytes and Li-ion cathodes</a></h3>
+          <p>Ball milling to raise the ionic conductivity of a solid electrolyte, and a foamed cathode coating that holds more capacity at high discharge rates.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-reu.jpg" alt="" width="1100" height="698" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Bioengineering · UC San Diego, 2021</div>
+          <h3 class="project__title"><a href="reu.html">Modified clots as a drug target</a></h3>
+          <p>Using the clot at a brain injury as a target for drug delivery, and measuring how the chemical modification changes its fibers.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-squares.jpg?v=20261201b" alt="" width="900" height="562" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Electronics for art · Georgia Tech, 2019–2020</div>
+          <h3 class="project__title"><a href="squares.html">Sound squares for <i>Imagination Squared</i></a></h3>
+          <p>A circuit board that lets a wooden square play a recording at the press of a button, designed for a 2020 art show.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="anim" data-anim="assets/img/proj-subway-anim.webp?v=20261123b"><img src="assets/img/proj-subway-poster.jpg?v=20261123a" alt="" width="896" height="560" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Personal software · 2020–2026</div>
+          <h3 class="project__title"><a href="bc.html">Code</a></h3>
+          <p>Small repositories that each fill a gap in a tool I was using, like the live subway arrival display shown here.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="anim" data-anim="assets/img/design-gsc-loop.webp"><img src="assets/img/design-gsc-poster.jpg" alt="" width="960" height="600" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Design · 2025–2026</div>
+          <h3 class="project__title"><a href="design.html">Design</a></h3>
+          <p>Logos and websites, mostly for groups I’m part of.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
+      <article class="project is-linked">
+        <div class="project__thumb" data-motion="drift" style="--ox:45%;--oy:68%"><img src="assets/img/proj-art.jpg" alt="" width="900" height="562" loading="lazy"></div>
+        <div class="project__body"><div class="project__tag">Art and making · 2017–2026</div>
+          <h3 class="project__title"><a href="art.html">I love lamps</a></h3>
+          <p>And vector graphics. And modular origami. And plants, cyanotypes, and more.</p>
+          <span class="project__more">Project page →</span></div>
+      </article>
     </div>
-
-    <div class="proj-run">
-      <h3 class="proj-run__label">Earlier research</h3>
-      <div class="projects__grid">
-        <article class="project is-linked">
-          <div class="project__thumb"><img src="assets/img/proj-battery-diagram.jpg" alt="" width="1200" height="750" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Battery materials · Georgia Tech, 2019–2022</div>
-            <h4 class="project__title"><a href="battery.html">Solid electrolytes and Li-ion cathodes</a></h4>
-            <p>A solid electrolyte made more conductive by ball milling, and a cathode with better capacity from foaming it with a shampoo ingredient.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-reu.jpg" alt="" width="1100" height="698" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Bioengineering · UC San Diego, 2021</div>
-            <h4 class="project__title"><a href="reu.html">Modified clots as a drug target</a></h4>
-            <p>Getting drugs to a brain injury through the body’s own clot, and how modifying the clot changes its fibers.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-      </div>
-    </div>
-
-    <div class="proj-run">
-      <h3 class="proj-run__label">Builds</h3>
-      <div class="projects__grid">
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="drift"><img src="assets/img/proj-squares.jpg?v=20261201b" alt="" width="900" height="562" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Electronics for art · Georgia Tech, 2019–2020</div>
-            <h4 class="project__title"><a href="squares.html">Sound squares for <i>Imagination Squared</i></a></h4>
-            <p>A board that plays a recording when you press a square, designed for a 2020 art show.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="anim" data-anim="assets/img/proj-subway-anim.webp?v=20261123b"><img src="assets/img/proj-subway-poster.jpg?v=20261123a" alt="" width="896" height="560" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Personal software · 2020–2026</div>
-            <h4 class="project__title"><a href="bc.html">Code</a></h4>
-            <p>Small repositories that each fill a gap in a tool I was using, like the live subway arrival display shown here.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="anim" data-anim="assets/img/design-gsc-loop.webp"><img src="assets/img/design-gsc-poster.jpg" alt="" width="960" height="600" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Design · 2025–2026</div>
-            <h4 class="project__title"><a href="design.html">Design</a></h4>
-            <p>Logos and websites, mostly for groups I’m part of.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-        <article class="project is-linked">
-          <div class="project__thumb" data-motion="drift" style="--ox:45%;--oy:68%"><img src="assets/img/proj-art.jpg" alt="" width="900" height="562" loading="lazy"></div>
-          <div class="project__body"><div class="project__tag">Art and making · 2017–2026</div>
-            <h4 class="project__title"><a href="art.html">I love lamps</a></h4>
-            <p>And vector graphics. And modular origami. And plants, cyanotypes, and more.</p>
-            <span class="project__more">Project page →</span></div>
-        </article>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -243,7 +226,7 @@
 
 <footer>
   <div class="foot-links"><a href="https://github.com/kylehunady" target="_blank" rel="noreferrer">GitHub</a><a href="latte.html" class="cup" title="The latte log"><svg><use href="#i-cup"/></svg>Latte log</a></div>
-  <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
+  <small>Kyle Hunady · Pasadena, CA · updated December 2026</small>
 </footer>
 
 <script src="assets/js/site.js?v=20261202s"></script>

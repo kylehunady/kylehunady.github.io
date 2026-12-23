@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The entropy of high-entropy alloys · Kyle Hunady</title>
-<meta name="description" content="Adding aluminum lowered the measured entropy of eight high-entropy alloys, though ideal mixing says it should rise. Calorimetry from 2 to 400 K, diffraction and atomistic models. Acta Materialia, 2026.">
+<meta name="description" content="Calorimetry on eight alloys shows that adding aluminum lowered the measured entropy, although the ideal mixing entropy increases.">
 <link rel="canonical" href="https://kylehunady.github.io/entropy.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kylehunady.github.io/entropy.html">
 <meta property="og:title" content="The entropy of high-entropy alloys · Kyle Hunady">
-<meta property="og:description" content="Caltech research on how aluminum changes the entropy of high-entropy alloys, using calorimetry, diffraction, microscopy and simulations.">
+<meta property="og:description" content="Calorimetry on eight alloys shows that adding aluminum lowered the measured entropy, although the ideal mixing entropy increases.">
 <meta property="og:image" content="https://kylehunady.github.io/assets/img/og-card.png?v=20261223a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
@@ -20,12 +20,21 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261212a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223d">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","@id":"https://doi.org/10.1016/j.actamat.2026.122808","headline":"The entropy of “high-entropy” alloys of transition metals with aluminum","name":"The entropy of “high-entropy” alloys of transition metals with aluminum","author":[{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},{"@type":"Person","name":"Ihab Elmasri"},{"@type":"Person","name":"Brent Fultz"}],"datePublished":"2026","isPartOf":{"@type":"PublicationVolume","volumeNumber":"321","isPartOf":{"@type":"Periodical","name":"Acta Materialia"}},"pagination":"122808","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1016/j.actamat.2026.122808"},"url":"https://doi.org/10.1016/j.actamat.2026.122808","about":["high-entropy alloys","heat capacity","vibrational entropy"],"subjectOf":{"@type":"WebPage","url":"https://kylehunady.github.io/entropy.html"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://kylehunady.github.io/index.html#research"}, {"@type": "ListItem", "position": 3, "name": "Alloy entropy", "item": "https://kylehunady.github.io/entropy.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a class="nav__name" href="index.html">Kyle Hunady</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#research">Research</a>
+  <a href="index.html#projects">Projects</a>
+  <a class="nav__wide" href="index.html#outreach">Leadership</a>
+  <a class="nav__resume" href="assets/Kyle_Hunady_Resume.pdf">Resume</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
@@ -44,15 +53,6 @@
   <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 </svg>
-<nav aria-label="Sections">
-  <a href="index.html" aria-label="Home" title="Home"><svg><use href="#i-home"/></svg></a>
-  <a href="index.html#about" aria-label="About" title="About"><svg><use href="#i-user"/></svg></a>
-  <a href="index.html#research" aria-label="Research" title="Research"><svg><use href="#i-flask"/></svg></a>
-  <a href="index.html#projects" aria-label="Projects" title="Projects"><svg><use href="#i-grid"/></svg></a>
-  <a href="index.html#outreach" aria-label="Leadership and service" title="Leadership and service"><svg><use href="#i-users"/></svg></a>
-  <a href="index.html#contact" aria-label="Contact" title="Contact"><svg><use href="#i-mail"/></svg></a>
-</nav>
-
 <header class="page__head">
   <div class="container header__container">
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#research">Research</a></li><li aria-current="page">Alloy entropy</li></ol></div><!-- /crumbs -->
@@ -65,38 +65,18 @@
 <main id="main" class="page">
   <div class="container">
 
-    <div class="callout tldr"><div><b>Adding aluminum lowered the measured entropy, even though ideal mixing says it should rise.</b> In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom from ideal mixing but loses 0.34–0.44 k<sub>B</sub> per atom of the entropy measured by calorimetry. In the two aluminum-rich Cantor-type alloys, B2 order lowers the mixing entropy by another 0.30–0.36. The estimated total fell in all three families, by 0.46 and 0.62 k<sub>B</sub> per atom in the Cantor-type ones. The mixing term is estimated or bounded, not measured. Calorimetry sees vibrations, electrons and magnetism together. At 385 K it gives CoCrFeMnNi 4.71 k<sub>B</sub> per atom, about three times its ideal mixing entropy of 1.61. Vibrations are the largest part and change the most with aluminum, whose light mass and stiff bonds are expected to raise the vibrational frequencies. The refractory alloys have about 1.0 k<sub>B</sub> per atom more measured entropy than CoCrFeNi, a difference the number of elements does not explain.</div>
-      <div>High-entropy alloys mix five or more elements in near-equal amounts. The usual assumption, that mixing more elements at random gives more entropy, counts only the arrangements of atoms and leaves out vibrations, electrons, magnetism and site preference (<a href="#background">background below</a>). I tested it in eight alloys in three families: two Cantor-type families based on CoCrFeNi and CoCrFeMnNi (the Cantor alloy), and one based on the high-melting refractory alloy NbTa<sub>0.5</sub>TiZr, each with and without added aluminum. I measured heat capacity from 2 to 400 K, used X-ray diffraction and electron microscopy to look for chemical order, and compared with atomistic models. Published with Ihab Elmasri and Brent Fultz in <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><i>Acta Materialia</i> (2026)</a>. The vibration simulations at the end of the page came after the paper and are not in it.</div></div>
-
-    <h2 id="what-i-did">What I did</h2>
-    <ul class="bullets">
-      <li>Made the eight alloys by arc melting and suction casting, adjusting the melts to limit evaporation of the volatile elements, and checked their compositions by electron microscopy.</li>
-      <li>Characterized phases and chemical order with X-ray diffraction and electron microscopy, and bounded the mixing entropy of the ordered alloys from diffraction intensities, measured compositions and published microscopy.</li>
-      <li>Used spin-polarized density functional theory (DFT), a quantum-mechanical calculation of the electrons, to estimate the electronic contribution.</li>
-      <li>After the paper, simulated the atomic vibrations, or phonons, with lattice-dynamics calculations and molecular dynamics using the MACE machine-learned force field, which I chose after comparing five such force fields against DFT and the measurements.</li>
-      <li>Wrote code to calculate entropy and its uncertainty from raw calorimetry data.</li>
-    </ul>
-
-    <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
-      <li><a href="#what-i-did"><b>What I did</b><span>Making the alloys, diffraction, microscopy, DFT and phonons</span></a></li>
-      <li><a href="#measure"><b>I. Aluminum lowered the measured entropy</b><span>Four kinds of entropy, heat capacity, and where the entropy goes with aluminum</span></a></li>
-      <li><a href="#doubt"><b>II. Chemical order and segregation</b><span>B2 order and what formed in the samples</span></a></li>
-      <li><a href="#sim"><b>After the paper: simulations</b><span>Molecular dynamics and phonopy against the measurements (collapsed)</span></a></li>
-      <li><a href="#open"><b>What remains open</b><span>What was measured, what was estimated, and what is still unexplained</span></a></li>
-      <li><a href="#background"><b>Background</b><span>Entropy, free energy and the high-entropy-alloy idea</span></a></li>
-    </ol></div>
-
-    <h2 class="part" id="measure"><span>I</span>Aluminum lowered the measured entropy</h2>
-
-    <h3>Four kinds in a metal</h3>
-    <p>Mixing, or configurational, entropy counts the ways to arrange the atoms on the lattice. A metal has three more kinds: atoms vibrating about their sites, electrons in the highest filled energy states moving into empty states just above them, and magnetic moments on Fe, Co, Ni and Mn changing direction. Calorimetry, which measures the heat it takes to warm a sample, picks up those three together. Calculations for CoCrFeMnNi put its vibrational entropy at several times its mixing entropy at high temperature (<a href="https://doi.org/10.1016/j.actamat.2015.08.050" target="_blank" rel="noreferrer">Ma 2015</a>).</p>
-    <div class="fig" data-hea="kinds">
-      <canvas role="img" class="hea-kindbar plot--bar" style="margin-top:0" aria-label="Sizes of the four entropy terms for CoCrFeMnNi at 385 K"></canvas>
-      <p class="cap"><span class="tag-data">data</span><span class="tag-model">model</span><b>In CoCrFeMnNi at 385 K, ideal mixing is about a quarter of the total.</b> Five elements mixed at random give k<sub>B</sub> ln 5 = 1.61 k<sub>B</sub> per atom. Calorimetry gives 4.71 for the other three kinds together, of which density functional theory (DFT) puts 0.16 in the electrons.</p>
+    <div class="intro2" id="status">
+      <figure><img src="assets/img/proj-calorimetry.jpg" alt="A small metal sample mounted on the platform of a gold-colored calorimeter puck" width="900" height="562"><figcaption>A sample on the calorimeter platform.</figcaption></figure>
+      <div>
+        <p>High-entropy alloys take their name from the large configurational entropy expected when several elements randomly occupy a crystal lattice. But chemical configurations are only one contribution to the total entropy of a solid. Atomic vibrations, electronic excitations, and magnetic degrees of freedom can also influence phase stability. Adding another element to an alloy can increase its ideal configurational entropy while reducing those other contributions.</p>
+        <p>We investigated how the addition of aluminum affects this balance in three families of transition-metal alloys. I made eight alloys by arc melting and suction casting, measured their heat capacities from 2 to 400 K, and characterized their chemical order with X-ray diffraction and electron microscopy. In each family, the alloy with the most aluminum gains 0.16–0.22 k<sub>B</sub> per atom of ideal mixing entropy but loses 0.34–0.44 k<sub>B</sub> per atom of the entropy measured by calorimetry.</p>
+      </div>
     </div>
 
-    <h3>Heat capacity from 2 to 400 K</h3>
-    <p>Heat capacity C<sub>p</sub> is the energy it takes to warm a sample by one degree. The area under C<sub>p</sub>/T from absolute zero up to a temperature T is the entropy at T, which here covers the vibrational, electronic and magnetic kinds together. Atoms do not swap sites at these temperatures, so the mixing entropy does not show up in C<sub>p</sub>. I measured all eight alloys in a Physical Property Measurement System (PPMS) from 2 to 400 K, three times at each temperature.</p>
+    <h2 id="measure">What calorimetry measures</h2>
+
+    <p>Integrating C<sub>p</sub>/T gives the vibrational, electronic, and magnetic entropy together. Atoms do not exchange sites at these temperatures, so the heat capacity does not capture the configurational entropy, which we estimated separately. Vibrations are the largest measured contribution. Aluminum is light and forms stiff, partly covalent bonds with the transition metals, and both are expected to raise the vibrational frequencies and lower the entropy.</p>
+
     <div class="fig" data-hea="cppair" data-hea-src="assets/data/hea-cp.json">
       <div class="fig-row fig-row--3">
         <canvas role="img" class="hea-cpt plot" data-fam="cantor" aria-label="Cp over T for CoCrFeNi and AlCoCrFeNi, the area between them shaded"></canvas>
@@ -104,194 +84,39 @@
         <canvas role="img" class="hea-cpt plot" data-fam="refractory" aria-label="Cp over T for NbTa0.5TiZr and Al0.3NbTa0.5TiZr, the area between them shaded"></canvas>
       </div>
       <div class="legend"><span><i style="background:var(--steel)"></i>Without aluminum</span><span><i style="background:var(--accent)"></i>Most aluminum</span><span><i style="background:rgba(169,155,201,0.6)"></i>Entropy lost, up to 385 K</span></div>
-      <p class="cap"><span class="tag-data">data</span><b>Aluminum delays the rise in heat capacity, and the shaded area is the entropy it removes.</b> The aluminum-rich alloy reaches a given C<sub>p</sub>/T at a higher temperature, a sign of higher vibrational frequencies. Up to 385 K, the highest temperature measured for all eight alloys, the shaded areas are 0.38, 0.44 and 0.34 k<sub>B</sub> per atom. Without aluminum, the refractory alloy has about 1.0 k<sub>B</sub> per atom more measured entropy than CoCrFeNi, though their ideal mixing entropies are nearly the same.</p>
+      <p class="cap"><span class="tag-data">data</span><b>Aluminum delays the rise in heat capacity.</b> The shaded area is the measured entropy lost up to 385 K: 0.38, 0.44, and 0.34 k<sub>B</sub> per atom.</p>
     </div>
 
-    <h3>Where the entropy goes with aluminum</h3>
-    <p>Aluminum is light and forms stiff, partly covalent bonds with the transition metals. Both are expected to raise the vibrational frequencies, and higher frequencies mean less vibrational entropy. For the alloys with the most aluminum, an estimate from the change in average mass alone accounts for about half of the drop. At high temperature, mass cannot favor one phase over another of the same composition, because both contain the same atoms.</p>
-    <div class="fig" data-hea="budget">
-      <canvas role="img" class="hea-delta plot" aria-label="Entropy change on adding aluminum, by contribution, for three alloy families"></canvas>
-      <div class="legend"><span><i style="background:var(--steel)"></i>Gain from ideal mixing</span><span><i style="background:#8FA095"></i>Measured change</span><span><i style="background:#A99BC9"></i>Ordering or segregation</span><span><i style="background:var(--accent)"></i>Net change</span></div>
-      <p class="cap"><span class="tag-data">data</span><b>Adding aluminum lowered the total entropy in all three families.</b> For the alloy with the most aluminum in each family, ideal mixing gains 0.16–0.22 k<sub>B</sub> per atom and the measured entropy falls by 0.34–0.44. B2 order takes away more in the two Cantor-type alloys. The estimated net changes are −0.46, −0.62 and −0.17 k<sub>B</sub> per atom. The 0.62 lost by Al<sub>1.25</sub>CoCrFeMnNi is close to what going from six equal elements to three would cost in mixing entropy (k<sub>B</sub> ln 2 = 0.69).</p>
-    </div>
+    <h2 id="doubt">Chemical order</h2>
 
-    <h2 class="part" id="doubt"><span>II</span>Chemical order and segregation</h2>
+    <p>The ideal mixing entropy assumes that every element is equally likely to occupy every site. In the two aluminum-rich Cantor-type alloys, X-ray diffraction shows B2 order, in which the elements divide between two sets of lattice sites. We estimate that this lowers their configurational entropy by 0.30–0.36 k<sub>B</sub> per atom. The refractory alloys show no B2 order, but they segregated into regions of different composition as they solidified, which lowers it by only 0.03–0.05.</p>
 
-    <h3>Aluminum and nickel pick sides in B2 order</h3>
-    <p>The formula k<sub>B</sub> ln <i>n</i> assumes random mixing. In AlCoCrFeNi, aluminum takes one set of sites in the body-centered cubic (BCC) cell and nickel the other, so each aluminum atom has nickel neighbors and the two sets end up with different compositions. That is the B2 structure, the same pattern as CsCl, and it allows fewer arrangements.</p>
-    <div class="fig" data-hea="cell">
-      <div class="fig-row">
-        <canvas role="img" class="hea-cell plot plot--cell" aria-label="A block of body-centered cubic cells, corners and centers colored by element"></canvas>
-        <canvas role="img" class="hea-peak plot plot--cell" aria-label="Configurational entropy against degree of B2 order"></canvas>
-      </div>
-      <div class="fig-out" aria-live="polite"></div>
-      <div class="fig-controls">
-        <label>Random mixing <input class="hea-eta" type="range" min="0" max="1" step="0.02" value="1"> B2 order</label>
-      </div>
-      <p class="cap"><span class="tag-model">model</span><b>B2 order can cut the mixing entropy of AlCoCrFeNi from 1.61 to 1.05 k<sub>B</sub> per atom.</b> Ordering moves Al (gold) onto the corners and Ni (blue) onto the centers. Co, Cr and Fe fill the remaining sites; the split drawn here is one of the arrangements with the lowest mixing entropy. The measured B2 diffraction peak puts the real alloy at 1.31 k<sub>B</sub> per atom or less.</p>
-    </div>
-
-    <figure class="fig fig--light fig--narrow">
-      <img src="assets/img/hea-b2-formation-energies.png" alt="Six-by-six heat map of DFT formation energies of B2 compounds for every pair of Al, Co, Cr, Fe, Mn and Ni. Al-Ni (-0.662 eV per atom) and Al-Co (-0.605) are the darkest blue; most transition-metal pairs are red, positive." width="1200" height="1058" loading="lazy">
-      <figcaption><span class="tag-model">DFT</span><b>Aluminum bonds most strongly with nickel, then cobalt.</b> Each cell is the formation energy of a 1:1 B2 compound of two elements; blue is negative and favors unlike neighbors. Al–Ni (−0.662 eV per atom) and Al–Co (−0.605) are the most negative, so Al and Ni take opposite sublattices. Most transition-metal pairs are positive, a tendency to unmix rather than order. From the paper’s supplement (<a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer">Hunady 2026</a>, Fig. S1).</figcaption>
-    </figure>
-
-    <h3>What formed in the samples</h3>
-    <p>X-rays reflect off the planes of atoms in a crystal. B2 order adds a peak that a randomly mixed BCC crystal does not have, so I looked for it in every alloy. I then polished and imaged the alloys to find dendrites, tree-shaped crystals that grow first as the melt freezes and differ in composition from the metal around them. Both B2 order and this segregation lower the mixing entropy.</p>
-    <div class="fig" data-hea="xrd" data-src="assets/data/hea-xrd.json">
-      <div class="fig-row">
-        <canvas role="img" class="hea-xrd plot plot--tall" data-fam="cantor" aria-label="X-ray diffraction patterns of the five CoCrFeNi and CoCrFeMnNi alloys, stacked"></canvas>
-        <canvas role="img" class="hea-xrd plot plot--tall" data-fam="refractory" aria-label="X-ray diffraction patterns of the three NbTa0.5TiZr alloys, stacked"></canvas>
-      </div>
-      <div class="legend"><span><i style="background:var(--steel)"></i>FCC</span><span><i style="background:var(--accent)"></i>BCC + B2 order</span><span><i style="background:#8FA095"></i>BCC, no order</span></div>
-      <div class="gallery gallery--2 gallery--sem">
-        <figure><button type="button" data-full="assets/img/hea-sem-al125cocrfemnni.jpg" data-caption="Backscattered-electron image of etched Al1.25CoCrFeMnNi. The dendrites and surrounding regions differ in composition."><img src="assets/img/hea-sem-al125cocrfemnni.jpg" alt="Backscattered-electron micrograph of Al1.25CoCrFeMnNi showing rounded dendrites in a lighter network" width="1024" height="695" loading="lazy" decoding="async"></button><figcaption>Rounded dendrites in a lighter network of Al<sub>1.25</sub>CoCrFeMnNi.</figcaption></figure>
-        <figure><button type="button" data-full="assets/img/hea-sem-al02nbta05tizr.jpg" data-caption="Backscattered-electron image of Al0.2NbTa0.5TiZr. Bright dendrites are rich in Nb and Ta. Dark regions are rich in Al and Zr."><img src="assets/img/hea-sem-al02nbta05tizr.jpg" alt="Backscattered-electron micrograph of Al0.2NbTa0.5TiZr showing bright branching dendrites on a dark background" width="1400" height="950" loading="lazy" decoding="async"></button><figcaption>Bright Nb–Ta-rich dendrites and dark Al–Zr-rich regions in Al<sub>0.2</sub>NbTa<sub>0.5</sub>TiZr.</figcaption></figure>
-      </div>
-      <p class="cap"><span class="tag-data">data</span><b>The two aluminum-rich Cantor-type alloys order as B2. The refractory alloys stay unordered BCC but split into two regions as they freeze.</b> The B2 {100} peak (dashed, left) appears only in AlCoCrFeNi and Al<sub>1.25</sub>CoCrFeMnNi. The segregation in the refractory alloys lowers the mixing entropy by only 0.03–0.05 k<sub>B</sub> per atom; B2 order lowers it by 0.30–0.36.</p>
+    <div class="gallery gallery--2 gallery--sem">
+      <figure><button type="button" data-full="assets/img/hea-sem-al125cocrfemnni.jpg" data-caption="Backscattered-electron image of etched Al1.25CoCrFeMnNi. The dendrites and surrounding regions differ in composition."><img src="assets/img/hea-sem-al125cocrfemnni.jpg" alt="Backscattered-electron micrograph of Al1.25CoCrFeMnNi showing rounded dendrites in a lighter network" width="1024" height="695" loading="lazy" decoding="async"></button><figcaption>Rounded dendrites in a lighter network of Al<sub>1.25</sub>CoCrFeMnNi.</figcaption></figure>
+      <figure><button type="button" data-full="assets/img/hea-sem-al02nbta05tizr.jpg" data-caption="Backscattered-electron image of Al0.2NbTa0.5TiZr. Bright dendrites are rich in Nb and Ta. Dark regions are rich in Al and Zr."><img src="assets/img/hea-sem-al02nbta05tizr.jpg" alt="Backscattered-electron micrograph of Al0.2NbTa0.5TiZr showing bright branching dendrites on a dark background" width="1400" height="950" loading="lazy" decoding="async"></button><figcaption>Bright Nb–Ta-rich dendrites and dark Al–Zr-rich regions in Al<sub>0.2</sub>NbTa<sub>0.5</sub>TiZr.</figcaption></figure>
     </div>
 
     <figure class="fig fig--light fig--narrow">
       <img src="assets/img/hea-xrd-b2-peaks.png" alt="Close-up X-ray diffraction of AlCoCrFeNi and Al1.25CoCrFeMnNi: a small B2 {100} peak near 31 degrees and a large BCC plus B2 {200} peak near 64 to 65 degrees, each with its area shaded." width="1200" height="966" loading="lazy">
-      <figcaption><span class="tag-data">data</span><b>The B2 {100} and {200} peaks of the two ordered alloys.</b> A randomly mixed BCC crystal has no {100} peak. The ratio of the two shaded areas gives the degree of B2 order, and from it the mixing-entropy estimate above. From the paper (<a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer">Hunady 2026</a>, Fig. 1b).</figcaption>
+      <figcaption><span class="tag-data">data</span><b>The B2 {100} and {200} peaks of the two ordered alloys.</b> A randomly mixed BCC crystal has no {100} peak, so its area relative to the {200} peak gives the degree of order. From <a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer">Hunady 2026</a>, Fig. 1b.</figcaption>
     </figure>
 
-    <details class="details" id="sim"><summary>After the paper: vibration simulations against calorimetry (2 + 3 figures, 1 table)</summary>
+    <h2 id="open">The net effect of aluminum</h2>
 
-    <p>These simulations came after the paper and are not in it. I simulated the vibrations to see how much of the measured entropy they explain. Both methods below need the force on every atom as the atoms move. DFT takes minutes per arrangement; MACE, a machine-learned force field trained on DFT results, takes a fraction of a second for 160 atoms.</p>
-
-    <p class="cap-under"><b>Molecular dynamics found that the springs barely change with temperature.</b> In five cells (NbTa<sub>0.5</sub>TiZr with 0, 0.2 and 0.3 Al, three arrangements of the aluminum-free alloy), the MD motion at 300 K gave frequencies within −0.4% to +0.9% of phonopy’s. Matching the measured low-temperature heat capacity of NbTa<sub>0.5</sub>TiZr would take frequencies about 14% higher, so temperature effects explain less than a tenth of that gap.</p>
-
-    <h3>Calculated and measured entropy at 385 K</h3>
-    <div class="fig" data-hea="simpair" data-sim="assets/data/hea-sim.json">
-      <div class="fig-row">
-        <canvas role="img" class="hea-dos plot" data-id="NTTZ1" aria-label="Measured entropy of NbTa0.5TiZr as dots and the MACE phonon calculation as a line, against temperature"></canvas>
-        <canvas role="img" class="hea-dos plot" data-id="CCFMN1" aria-label="Measured entropy of CoCrFeMnNi as dots and the MACE phonon calculation as a line, against temperature"></canvas>
-      </div>
-      <div class="legend"><span><i style="background:#8FA095"></i>Measured</span><span><i style="background:var(--accent)"></i>MACE phonons</span></div>
-      <p class="cap"><span class="tag-data">data</span><span class="tag-model">simulation</span><b>At 385 K the phonon calculation comes within 0.02 k<sub>B</sub> per atom of NbTa<sub>0.5</sub>TiZr and falls about 0.6 short for CoCrFeMnNi.</b> Neither calculation includes electrons or magnetism. Adding the 0.17 electronic term from DFT would leave the refractory calculation about 0.15 too high, consistent with springs that are too soft. At 50 K the calculated heat capacity of the refractory alloys is 9–18% too high, partly from MACE and mostly from the DFT it was trained on. For CoCrFeMnNi, electrons (0.16) and magnetism (about 0.14, a conservative upper bound, <a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>) close at most about half the gap.</p>
+    <div class="fig" data-hea="budget">
+      <canvas role="img" class="hea-delta plot" aria-label="Entropy change on adding aluminum, by contribution, for three alloy families"></canvas>
+      <div class="legend"><span><i style="background:var(--steel)"></i>Gain from ideal mixing</span><span><i style="background:#8FA095"></i>Measured change</span><span><i style="background:#A99BC9"></i>Ordering or segregation</span><span><i style="background:var(--accent)"></i>Net change</span></div>
+      <p class="cap"><span class="tag-data">data</span><b>The estimated total entropy fell in all three families.</b> For the alloys with the most aluminum, the net changes are −0.46, −0.62, and −0.17 k<sub>B</sub> per atom. The heat-capacity term is measured; the mixing and ordering terms are estimates or bounds.</p>
     </div>
 
-    <details class="details" id="sim-methods"><summary>How the vibration calculations work (3 figures, 1 table)</summary>
-    <h3>What temperature means in molecular dynamics</h3>
-    <p>I placed 160 atoms of Al<sub>0.3</sub>NbTa<sub>0.5</sub>TiZr at random on a BCC lattice in a periodic cell, gave each atom a starting velocity, and stepped Newton’s equations forward 2 femtoseconds at a time, 20,000 steps or 40 picoseconds per run. In a simulation, temperature measures how fast the atoms move, and the average kinetic energy per atom is (3/2) k<sub>B</sub>T. A thermostat adjusts the velocities to hold the target temperature.</p>
-    <div class="fig" data-hea="md" data-src="assets/data/hea-md.json">
-      <div class="kinds" style="grid-template-columns:1fr">
-        <figure><canvas role="img" class="hea-md" data-k="2" aria-label="The 160-atom cell at 300 K, atoms moving"></canvas><figcaption class="hea-mdcap" data-k="2"><b>300 K</b></figcaption></figure>
-      </div>
-      <div class="kinds kinds--3 kinds--paths">
-        <canvas role="img" class="hea-path" aria-label="Path of one niobium atom at 50 K, true scale"></canvas>
-        <canvas role="img" class="hea-path" aria-label="Path of one niobium atom at 150 K, true scale"></canvas>
-        <canvas role="img" class="hea-path" aria-label="Path of one niobium atom at 300 K, true scale"></canvas>
-      </div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Al</span><span><i style="background:var(--steel)"></i>Nb</span><span><i style="background:#A99BC9"></i>Ta</span><span><i style="background:#8FA095"></i>Ti</span><span><i style="background:var(--rust)"></i>Zr</span></div>
-      <div class="fig-out" aria-live="polite"></div>
-      <div class="fig-controls">
-        <label>Motion scale <select class="hea-ex"><option value="1">Actual displacement</option><option value="4" selected>4× displacement</option><option value="10">10× displacement</option></select></label>
-        <button class="btn hea-play" type="button">Pause</button>
-      </div>
-      <p class="cap"><span class="tag-model">simulation</span><b>Hotter atoms swing farther but stay close to their sites.</b> Top: the full cell at 300 K from the MACE run; drag to turn it. Bottom: the path of the ringed niobium atom over 3 picoseconds at 50, 150 and 300 K, at true scale. Its typical displacement grows from 0.07 Å at 50 K to 0.16 Å at 300 K, against 2.9 Å between neighbors. Swings this small are why a spring model of the bonds works.</p>
-    </div>
+    <p>These measurements stop at 400 K, so they do not establish which phases are stable at the temperatures where the alloys are made, and eight alloys do not show that aluminum lowers the entropy of high-entropy alloys in general.</p>
 
-    <h3>Phonopy finds vibrations from springs</h3>
-    <p>Phonopy is an open-source code that finds a crystal’s vibrations from the forces caused by small displacements (<a href="https://doi.org/10.1016/j.scriptamat.2015.07.021" target="_blank" rel="noreferrer">Togo 2015</a>). I moved each atom by 0.01 Å and used MACE for the forces on the other atoms. Near equilibrium those forces act like springs, and phonopy turns the springs into the crystal’s vibration patterns, called modes or phonons, and their frequencies. Softer springs and heavier atoms give lower frequencies, and lower frequencies give more entropy.</p>
-    <div class="fig" data-hea="phon" data-src="assets/data/hea-md.json">
-      <canvas role="img" class="hea-phdos plot plot--short" aria-label="Histogram of the vibration energies of the 160-atom cell, bars lit by entropy per mode"></canvas>
-      <div class="fig-out" aria-live="polite"></div>
-      <div class="fig-controls">
-        <label>Temperature <input class="hea-pht" type="range" min="10" max="400" step="5" value="300"></label>
-      </div>
-      <p class="cap"><span class="tag-model">model + simulation</span><b>At room temperature every mode carries entropy; near absolute zero only the slowest ones do.</b> The histogram counts the 477 vibration modes of the 160-atom cell by energy; brighter bars carry more entropy at the chosen temperature.</p>
-    </div>
-
-    <div class="versus">
-      <div class="versus__head"></div><div class="versus__head">Phonopy</div><div class="versus__head">Molecular dynamics</div>
-      <div class="versus__row">Atomic motion</div><div>One atom at a time, by 0.01 Å</div><div>All atoms at once, up to 0.5 Å</div>
-      <div class="versus__row">Temperature</div><div>Applied afterward, to fill the modes</div><div>Set during the run by the thermostat</div>
-      <div class="versus__row">Forces</div><div>Same springs at every temperature</div><div>Recomputed as the atoms move</div>
-      <div class="versus__row">Misses</div><div>Springs that change as swings grow</div><div>Quantum effects at low temperature</div>
-      <div class="versus__row">Cost</div><div>960 force calculations</div><div>About 20,000 per temperature</div>
-    </div>
-    </details>
-    </details>
-
-    <h2 id="open">What remains open</h2>
-    <ul class="bullets">
-      <li>Calorimetry measures vibrations, electrons and magnetism together. Splitting them relies on DFT for the electrons and on published measurements for the magnetism.</li>
-      <li>The mixing entropy is not measured. For the ordered alloys it is an upper bound from the diffraction intensities, and for the others an estimate from the measured compositions.</li>
-      <li>For CoCrFeMnNi, the follow-on phonon calculation plus electrons and magnetism still leaves at least about 0.3 k<sub>B</sub> per atom of the measured entropy unexplained, because the 0.14 for magnetism is a conservative upper bound (<a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">Elmslie 2022</a>).</li>
-      <li>The measurements stop at 400 K. They do not establish which phases are stable at the temperatures where these alloys are made, and eight alloys do not show that aluminum lowers the entropy of high-entropy alloys in general.</li>
-    </ul>
-
-    <details class="details" id="background"><summary>Background: entropy, free energy and the high-entropy-alloy idea (3 interactive figures, 1 table)</summary>
-    <h3>Counting arrangements</h3>
-    <p>Entropy counts the microscopic arrangements a material can take while looking the same from outside. Boltzmann wrote it as S = k<sub>B</sub> ln W, where W is the number of arrangements and k<sub>B</sub> is Boltzmann’s constant. I give entropy in k<sub>B</sub> per atom; 1 k<sub>B</sub> per atom is 8.3 J/(mol·K).</p>
-    <div class="fig" data-hea="count">
-      <div class="fig-row">
-        <canvas role="img" class="hea-box plot" aria-label="Forty sites, some gold and some blue, reshuffled continuously"></canvas>
-        <canvas role="img" class="hea-w plot" aria-label="Entropy per site against fraction of gold atoms, peaking at one half"></canvas>
-      </div>
-      <div class="fig-out" aria-live="polite"></div>
-      <div class="fig-controls">
-        <label>Gold atoms <input class="hea-k" type="range" min="0" max="40" step="1" value="20"></label>
-      </div>
-      <p class="cap"><span class="tag-model">model</span><b>A 50/50 mix has the most arrangements.</b> Each shuffle on the left is one of the ways to put 20 gold atoms on 40 sites; there are about 1.4 × 10<sup>11</sup> of them. Per site, the entropy approaches k<sub>B</sub> ln 2 (right).</p>
-    </div>
-
-    <h3>Entropy picks the winner when it’s hot</h3>
-    <p>At fixed temperature and pressure, the stable state has the lowest Gibbs free energy, G = H − TS. Strong bonds lower the enthalpy H. Entropy lowers G through the −TS term, which grows with temperature, so a state with more entropy can win once it is hot enough even if it costs energy.</p>
-    <div class="examples">
-      <div class="ex"><b>Ice melts</b><em>0 °C</em><span>Melting costs about 6 kJ per mole. Liquid water has about 22 J/(mol·K) more entropy than ice, enough to favor the liquid above 273 K.</span></div>
-      <div class="ex"><b>Iron loses its magnetism</b><em>770 °C</em><span>Aligned magnetic moments have lower energy. Above the Curie temperature, the disordered moments win.</span></div>
-      <div class="ex"><b>CuZn disorders</b><em>About 460 °C</em><span>Below it, Cu and Zn sit on separate sites in the ordered B2 structure. Above it, they share both sets. Two of my aluminum-rich alloys have the same kind of order.</span></div>
-    </div>
-    <p class="cap-under"><b>In each case the high-temperature state has more entropy.</b> High-entropy alloys were named for the same argument.</p>
-
-    <h3>The high-entropy alloy idea</h3>
-    <p>Metals often form ordered compounds because some pairs of elements bond more strongly than others. In 2004 two groups made alloys of five or more elements in near-equal amounts that formed simple solid solutions instead, one crystal structure with the elements mixed at random on its sites <a href="https://doi.org/10.1002/adem.200300567" target="_blank" rel="noreferrer">(Yeh 2004</a>, <a href="https://doi.org/10.1016/j.msea.2003.10.257" target="_blank" rel="noreferrer">Cantor 2004)</a>. Yeh’s explanation was mixing entropy. <i>n</i> elements mixed at random give k<sub>B</sub> ln <i>n</i> per atom, which at a high enough temperature can outweigh the compound’s better bonding. Later surveys found single-phase alloys rarer than that argument predicts, and rarer still as elements are added (<a href="https://doi.org/10.1038/ncomms7529" target="_blank" rel="noreferrer">Senkov 2015</a>, <a href="https://doi.org/10.1016/j.actamat.2016.08.081" target="_blank" rel="noreferrer">Miracle 2017</a>).</p>
-    <div class="fig" data-hea="gibbs">
-      <canvas role="img" class="hea-g plot" aria-label="Free energy of a solid solution and an ordered compound against temperature"></canvas>
-      <div class="fig-out" aria-live="polite"></div>
-      <div class="fig-controls">
-        <label>Number of elements <input class="hea-n" type="range" min="2" max="6" step="1" value="5"></label>
-        <label>Enthalpy advantage of the ordered compound <input class="hea-dh" type="range" min="20" max="150" step="5" value="80"></label>
-        <label>Vibrational entropy difference <input class="hea-svib" type="range" min="-0.6" max="0.6" step="0.05" value="0"></label>
-      </div>
-      <p class="cap"><span class="tag-model">model</span><b>Vibrations can shift the balance more than an extra element.</b> The solid solution (green) is stable where its free energy is below the ordered compound’s (red). With the starting settings, a sixth element lowers the crossover from 577 K to 518 K. Giving the solid solution 0.4 k<sub>B</sub> per atom less vibrational entropy than the compound raises it to 768 K.</p>
-    </div>
-
-    <h3>Same mixing entropy, different phases</h3>
-    <p>Otto and co-workers started from the Cantor alloy, CoCrFeMnNi, a single face-centered cubic (FCC) phase, and swapped out one element at a time. Every alloy kept five elements in equal amounts, so all six had the same ideal mixing entropy (<a href="https://doi.org/10.1016/j.actamat.2013.01.042" target="_blank" rel="noreferrer">Otto 2013</a>).</p>
-    <div class="fig">
-      <div class="swaps">
-        <div class="swap swap--ok"><b>Co Cr Fe Mn Ni</b><span>one FCC phase</span></div>
-        <div class="swap"><b><em>Ti</em> Cr Fe Mn Ni</b><span>multiphase</span></div>
-        <div class="swap"><b>Co <em>Mo</em> Fe Mn Ni</b><span>multiphase</span></div>
-        <div class="swap"><b>Co <em>V</em> Fe Mn Ni</b><span>multiphase</span></div>
-        <div class="swap"><b>Co Cr <em>V</em> Mn Ni</b><span>multiphase</span></div>
-        <div class="swap"><b>Co Cr Fe Mn <em>Cu</em></b><span>multiphase</span></div>
-      </div>
-      <p class="cap"><span class="tag-data">literature</span><b>Only the original alloy stayed a single face-centered cubic (FCC) phase.</b> After three days at 1000 °C (850 °C for the Cu alloy), the other five held intermetallic compounds or two separate solid solutions.</p>
-    </div>
-    </details>
-
-    <h2 id="sources">Sources</h2>
-    <ol class="refs">
-      <li>J.-W. Yeh et al., Nanostructured high-entropy alloys with multiple principal elements: novel alloy design concepts and outcomes. <i>Advanced Engineering Materials</i> 6, 299 (2004). <a href="https://doi.org/10.1002/adem.200300567" target="_blank" rel="noreferrer">doi</a></li>
-      <li>B. Cantor et al., Microstructural development in equiatomic multicomponent alloys. <i>Materials Science and Engineering A</i> 375–377, 213 (2004). <a href="https://doi.org/10.1016/j.msea.2003.10.257" target="_blank" rel="noreferrer">doi</a></li>
-      <li>F. Otto et al., Relative effects of enthalpy and entropy on the phase stability of equiatomic high-entropy alloys. <i>Acta Materialia</i> 61, 2628 (2013). <a href="https://doi.org/10.1016/j.actamat.2013.01.042" target="_blank" rel="noreferrer">doi</a></li>
-      <li>D. Ma et al., Ab initio thermodynamics of the CoCrFeMnNi high entropy alloy: importance of entropy contributions beyond the configurational one. <i>Acta Materialia</i> 100, 90 (2015). <a href="https://doi.org/10.1016/j.actamat.2015.08.050" target="_blank" rel="noreferrer">doi</a></li>
-      <li>O. N. Senkov et al., Accelerated exploration of multi-principal element alloys with solid solution phases. <i>Nature Communications</i> 6, 6529 (2015). <a href="https://doi.org/10.1038/ncomms7529" target="_blank" rel="noreferrer">doi</a></li>
-      <li>A. Togo and I. Tanaka, First principles phonon calculations in materials science. <i>Scripta Materialia</i> 108, 1 (2015). <a href="https://doi.org/10.1016/j.scriptamat.2015.07.021" target="_blank" rel="noreferrer">doi</a></li>
-      <li>D. B. Miracle and O. N. Senkov, A critical review of high entropy alloys and related concepts. <i>Acta Materialia</i> 122, 448 (2017). <a href="https://doi.org/10.1016/j.actamat.2016.08.081" target="_blank" rel="noreferrer">doi</a></li>
-      <li>T. A. Elmslie et al., Magnetic properties of equiatomic CrMnFeCoNi. <i>Physical Review B</i> 106, 014418 (2022). <a href="https://doi.org/10.1103/PhysRevB.106.014418" target="_blank" rel="noreferrer">doi</a></li>
-    </ol>
+    <p>After the paper, I calculated the vibrational entropy with a machine-learned potential, MACE. At 385 K the calculation comes within 0.02 k<sub>B</sub> per atom of the measured entropy of NbTa<sub>0.5</sub>TiZr but falls about 0.6 short for CoCrFeMnNi. Electronic and magnetic contributions account for at most about half of that gap.</p>
 
     <h2>Publication</h2>
     <p class="pub"><a class="pub__cover" href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/img/pubs/acta-materialia.jpg" alt="" width="48" height="64" loading="lazy"></a><span><a href="https://doi.org/10.1016/j.actamat.2026.122808" target="_blank" rel="noreferrer"><strong>The entropy of “high-entropy” alloys of transition metals with aluminum.</strong></a> K. Hunady, I. Elmasri, B. Fultz. <i>Acta Materialia</i> 321, 122808 (2026).</span></p>
 
     <div class="next-links"><a class="btn" href="instrument.html">Reading rocks with gamma rays</a><a class="btn" href="automation.html">Literature workflow</a><a class="btn" href="index.html#research">All research</a></div>
-
   </div>
 </main>
 

@@ -223,8 +223,8 @@
       });
       Array.prototype.forEach.call(root.querySelectorAll('.legend .m-split'), function (e) { e.hidden = !split; });
       Array.prototype.forEach.call(root.querySelectorAll('.legend .m-whole'), function (e) { e.hidden = split; });
-      out.textContent = split ? 'Split shown for Pb, Ge and Si, the elements the thesis decomposed completely: vibrational (rose), electronic (green), configurational (lilac).'
-        : 'Measured entropy of fusion. Metals sit near 1 kB/atom; Bi, Ge and Si sit far above.';
+      out.textContent = split ? 'Split shown for Pb, Ge and Si, the elements with a complete decomposition in the thesis: vibrational (rose), electronic (green), configurational (lilac).'
+        : 'Measured entropy of fusion. Pb and Zn lie near 1 kB/atom; Bi, Ge and Si lie well above.';
     }
     parts.addEventListener('change', draw); onResize(draw); draw();
   }
@@ -523,7 +523,7 @@
   function vt(root) {
     var cvs = root.querySelectorAll('canvas.m-vt'), out = $(root, '.fig-out');
     getJ(root.dataset.src).then(function (J) {
-      var H = {}, idle = function () { return 'Hover a dot to see its run. The white line joins the seed averages either side of zero; × marks v = 0.'; };
+      var H = {}, idle = function () { return 'Hover a dot to see its run. The white line joins the seed averages on either side of zero; × marks v = 0.'; };
       function draw() { Array.prototype.forEach.call(cvs, function (cv) { H[cv.dataset.el] = vtPanel(cv, cv.dataset.el, J.vt[cv.dataset.el] || [], cv.classList.contains('m-big')).hit; }); }
       Array.prototype.forEach.call(cvs, function (cv) { hover(cv, function () { return H[cv.dataset.el] || []; }, out, runText(cv.dataset.el), idle); });
       onResize(draw); draw(); out.textContent = idle();
@@ -581,13 +581,13 @@
    * Hover (or tap) a row for its numbers. The table under the panels prints every value, missing ones included. */
   var C_EXP = 'rgba(242,243,240,0.6)', C_HER = LILAC, C_US = WHITE;
   var QDEF = {
-    tm: { title: 'Melting point', unit: '% off experiment', x0: -40, x1: 20, xt: [-40, -20, 0, 20], pct: true,
+    tm: { title: 'Melting point', unit: '% from experiment', x0: -40, x1: 20, xt: [-40, -20, 0, 20], pct: true,
           get: function (r) { var m = r.Tm.mace; return { exp: r.Tm.exp, her: r.Tm.mtp, us: m ? m.v : null, lo: m ? m.lo : null, hi: m ? m.hi : null }; },
           fmt: function (v) { return Math.round(v) + ' K'; } },
-    fus: { title: 'Entropy of fusion', unit: '% off experiment', x0: -20, x1: 40, xt: [-20, 0, 20, 40], pct: true,
+    fus: { title: 'Entropy of fusion', unit: '% from experiment', x0: -20, x1: 40, xt: [-20, 0, 20, 40], pct: true,
           get: function (r) { var m = r.fus.mace; return { exp: r.fus.exp, her: r.fus.mtp, us: m ? m.v : null, lo: m ? m.v - m.se : null, hi: m ? m.v + m.se : null }; },
           fmt: function (v) { return v.toFixed(2) + ' kB/atom'; } },
-    el: { title: 'Electronic part', unit: 'kB / atom (not measurable)', x0: 0, x1: 0.22, xt: [0, 0.1, 0.2], pct: false,
+    el: { title: 'Electronic entropy', unit: 'kB / atom (not measurable)', x0: 0, x1: 0.22, xt: [0, 0.1, 0.2], pct: false,
           get: function (r) { var m = r.el_.mace; return { exp: null, her: r.el_.mtp, us: m ? m.v : null, lo: m && m.se ? m.v - m.se : null, hi: m && m.se ? m.v + m.se : null, prelim: m && m.prelim }; },
           fmt: function (v) { return v.toFixed(3) + ' kB/atom'; } }
   };
@@ -641,7 +641,7 @@
         if (d.exp != null) parts.push('experiment ' + q.fmt(d.exp));
         parts.push('Bernal-Choban (fitted) ' + (d.her != null ? (q.pct ? q.fmt(d.her) : d.her + ' kB/atom') + (q.pct ? ' (' + sgn(pctOff(d.her, d.exp)) + ')' : '') : 'not computed'));
         parts.push('MACE ' + (d.us != null ? q.fmt(d.us) + (q.pct ? ' (' + sgn(pctOff(d.us, d.exp)) + ')' : '') + (d.prelim ? ', preliminary' : '')
-          : (r.el === 'Sn' ? 'none, the model crystal does not survive' : 'not yet')));
+          : (r.el === 'Sn' ? 'none, the model crystal is not stable' : 'not yet')));
         out.textContent = parts.join(' · ');
       }
       cv.addEventListener('pointermove', at); cv.addEventListener('pointerdown', at);
@@ -661,7 +661,7 @@
         f(r.fus.exp, 2) + '</td><td>' + f(r.vib.exp, 2) + '</td><td>—</td><td>—</td></tr>';
       h += '<tr><td class="who her">Bernal-Choban, fitted</td><td>' + f(r.Tm.mtp, 0) + '</td><td>' + f(r.fus.mtp, 2) + '</td><td>' +
         f(r.vib.mtp, 2) + '</td><td>' + f(r.el_.mtp, 2) + '</td><td>' + f(r.conf.mtp, 2) + '</td></tr>';
-      h += '<tr><td class="who us">MACE, downloaded</td><td>' + (tm ? Math.round(tm.v) + ' ± ' + Math.round((tm.hi - tm.lo) / 2) : none) +
+      h += '<tr><td class="who us">MACE, pretrained</td><td>' + (tm ? Math.round(tm.v) + ' ± ' + Math.round((tm.hi - tm.lo) / 2) : none) +
         '</td><td>' + (fm ? fm.v.toFixed(2) + ' ± ' + fm.se.toFixed(2) : none) + '</td><td>' + none + '</td><td>' +
         (em ? em.v.toFixed(3) + (em.se ? ' ± ' + em.se.toFixed(3) : '') + (em.prelim ? ' ' + miss('prelim.') : '') : none) +
         '</td><td>' + none + '</td></tr>';

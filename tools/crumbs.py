@@ -3,7 +3,7 @@
     python tools/crumbs.py            # all pages in PAGES
     python tools/crumbs.py sinrg.html # just one
 
-The trail (a div, not a <nav>: site.css styles every <nav> as the floating icon rail)
+The trail (a div, not a <nav>: site.css styles every <nav> as the sticky header)
 goes first inside the page header (`<div class="container header__container">`)
 and replaces the old "All projects" back-link in <main>, which said the same thing lower
 down. A BreadcrumbList JSON-LD block goes in <head> so search results show the path.

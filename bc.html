@@ -20,11 +20,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261212a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223d">
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kylehunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Code", "item": "https://kylehunady.github.io/bc.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a class="nav__name" href="index.html">Kyle Hunady</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#research">Research</a>
+  <a href="index.html#projects">Projects</a>
+  <a class="nav__wide" href="index.html#outreach">Leadership</a>
+  <a class="nav__resume" href="assets/Kyle_Hunady_Resume.pdf">Resume</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
@@ -43,21 +52,12 @@
   <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 </svg>
-<nav aria-label="Sections">
-  <a href="index.html" aria-label="Home" title="Home"><svg><use href="#i-home"/></svg></a>
-  <a href="index.html#about" aria-label="About" title="About"><svg><use href="#i-user"/></svg></a>
-  <a href="index.html#research" aria-label="Research" title="Research"><svg><use href="#i-flask"/></svg></a>
-  <a href="index.html#projects" aria-label="Projects" title="Projects"><svg><use href="#i-grid"/></svg></a>
-  <a href="index.html#outreach" aria-label="Leadership and service" title="Leadership and service"><svg><use href="#i-users"/></svg></a>
-  <a href="index.html#contact" aria-label="Contact" title="Contact"><svg><use href="#i-mail"/></svg></a>
-</nav>
-
 <header class="page__head">
   <div class="container header__container">
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Code</li></ol></div><!-- /crumbs -->
     <p class="header__eyebrow">2020–2026</p>
     <h1>Code</h1>
-    <p class="header__line">Small repositories, each one filling a gap in a tool I was using. My larger projects have their own pages, including <a href="automation.html">tools for keeping up with research papers</a>.</p>
+    <p class="header__line">Small repositories, each written to fill a gap in a tool I was using. My larger projects have their own pages, including <a href="automation.html">tools for keeping up with research papers</a>.</p>
   </div>
 </header>
 
@@ -79,7 +79,7 @@
       <div class="bcitem__year">2022</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kylehunady/esp32cam-gdrive" target="_blank" rel="noreferrer">esp32cam-gdrive<svg aria-hidden="true"><use href="#i-github"/></svg></a></h2>
         <div class="bcitem__kind">ESP32-CAM firmware (C++) and Google Apps Script</div>
-        <p>An ESP32-CAM is a small Wi-Fi microcontroller board with a camera. This one takes a photo on a timer and uploads it to Google Drive for timelapses, starting from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>. I changed it to send full UXGA (1600 × 1200) photos instead of SVGA (800 × 600), which meant encoding each photo and sending it in three parts so it fits in the board’s working memory.</p></div>
+        <p>An ESP32-CAM is a small Wi-Fi microcontroller board with a camera. This one takes a photo on a timer and uploads it to Google Drive for timelapses, starting from an <a href="https://www.electroniclinic.com/esp32-cam-send-images-to-google-drive-iot-security-camera/" target="_blank" rel="noreferrer">Electronic Clinic tutorial</a>. I changed it to send full UXGA (1600 × 1200) photos instead of SVGA (800 × 600), which meant encoding each photo and sending it in three parts to stay within the board’s working memory.</p></div>
       <figure class="bcitem__media">
         <picture><source srcset="assets/img/code-esp32cam-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/code-esp32cam-timelapse.webp" alt="Timelapse from the camera: a rubber plant and a chair by a window as the evening light fades to dark." width="600" height="450" loading="lazy"></picture>
         <figcaption>1 Aug 2022, 8:09 to 9:04 pm, one photo about every 12 s</figcaption>
@@ -96,13 +96,13 @@
       <div class="bcitem__year">2025</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kylehunady/pulse-height-distribution" target="_blank" rel="noreferrer">pulse-height-distribution<svg aria-hidden="true"><use href="#i-github"/></svg></a></h2>
         <div class="bcitem__kind">Oscilloscope tools (Python, PyQt5)</div>
-        <p>A gas-filled detector turns each particle that enters it into a voltage pulse, and the height of that pulse follows the particle’s energy. Counting only the particles you care about means setting an energy window, a pair of voltage limits, and to choose those limits you need to see how the pulse heights are distributed. These tools read the peak voltage of each pulse from a Siglent oscilloscope and plot a histogram of them as the measurement runs, so the window can be read off the picture. A second script saves whole waveforms to a file, and a third re-plots a saved run with different bin widths.</p></div>
+        <p>A gas-filled detector converts each particle it absorbs into a voltage pulse whose height scales with the energy deposited. To count only the particles of interest, you set an energy window, a pair of voltage limits, and choosing those limits requires the distribution of pulse heights. These tools read the peak voltage of each pulse from a Siglent oscilloscope and plot the histogram as the measurement runs, so the window can be set directly from the spectrum. A second script saves whole waveforms to a file, and a third re-plots a saved run with different bin widths.</p></div>
     </article>
     <article class="bcitem bcitem--media" id="walk-or-run-mta">
       <div class="bcitem__year">2026</div>
       <div><h2 class="bcitem__name"><a href="https://github.com/kylehunady/walk-or-run-mta" target="_blank" rel="noreferrer">walk-or-run-mta<svg aria-hidden="true"><use href="#i-github"/></svg></a></h2>
         <div class="bcitem__kind">ESP32-C3 and an OLED screen (C)</div>
-        <p>New York City publishes live subway arrivals as a <a href="https://gtfs.org/documentation/realtime/reference/" target="_blank" rel="noreferrer">GTFS-realtime</a> feed, the same public format most transit agencies use. A small ESP32-C3 board reads that feed over Wi-Fi and shows the next trains at my two stations on a 128x64 screen, so you know whether to run.</p></div>
+        <p>New York City publishes live subway arrivals as a <a href="https://gtfs.org/documentation/realtime/reference/" target="_blank" rel="noreferrer">GTFS-realtime</a> feed, the same public format most transit agencies use. A small ESP32-C3 board reads that feed over Wi-Fi and shows the next trains at my two stations on a 128x64 screen, so I know whether to run.</p></div>
       <figure class="bcitem__media">
         <picture><source srcset="assets/img/proj-subway-poster.jpg?v=20261123a" media="(prefers-reduced-motion: reduce)"><img src="assets/img/proj-subway-anim.webp?v=20261123b" alt="The display in its case, showing the next trains in each direction." width="672" height="420" loading="lazy"></picture>
       </figure>

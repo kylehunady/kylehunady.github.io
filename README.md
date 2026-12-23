@@ -5,7 +5,7 @@ Push to `main` and GitHub Pages serves it at <https://kylehunady.github.io>.
 
 ```
 index.html            home: hero, about, research (two image-led blocks), projects, outreach, contact
-instrument.html       project page: SiNRG Mössbauer + XRF head (physics primer, applications, subsystem models; figures from sinrg.js + mc-story.js)
+instrument.html       project page: SInRG Mössbauer + XRF head (role, drive, geometry and photos; no unpublished data)
 sinrg.html            noindex redirect to instrument.html (briefly live 2026-11-18)
 entropy.html          project page: alloy entropy (Debye entropy figure, gallery)
 automation.html       project page: research automation (the literature workflow), figures drawn from measured numbers
