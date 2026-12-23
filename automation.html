@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223e">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Getting up to speed on a question with Claude Code","description":"Claude Code tools that find papers, extract their data and write a report with sources, with two NASA rocket-engine copper alloys as the example.","url":"https://kylehunady.github.io/automation.html","image":"https://kylehunady.github.io/assets/img/lit-grcop-conductivity.png","inLanguage":"en","author":{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kylehunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kylehunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Literature workflow", "item": "https://kylehunady.github.io/automation.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -53,12 +53,11 @@
   <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 </svg>
-<header class="page__head">
+<header class="page__head page__head--left">
   <div class="container header__container">
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Literature workflow</li></ol></div><!-- /crumbs -->
-    <p class="header__eyebrow">Research tools</p>
+    <p class="header__eyebrow">Research tools, 2026</p>
     <h1>Getting up to speed on a question with Claude Code</h1>
-    <p class="header__line">A set of tools that turns one typed question into a report with a traceable source for every number.</p>
   </div>
 </header>
 
@@ -66,10 +65,11 @@
   <div class="container">
 
     <div class="intro2 intro2--plain" id="status">
-      <figure><img src="assets/img/proj-literature.jpg" alt="A grid of first pages from research papers" width="1252" height="772"><figcaption>Papers collected by the tools.</figcaption></figure>
+      <figure><img src="assets/img/proj-literature.jpg" alt="A grid of first pages from research papers" width="1252" height="772"><figcaption>First pages of papers the tools collected.</figcaption></figure>
       <div>
-        <p>When I start on a new question, I want to know quickly what the literature already says about it. I built a set of tools, run by Claude Code, that find papers, retrieve the full text where access is permitted, and extract the text, tables, and figure data. Data published only as a plot is digitized, a step I validated on synthetic figures with known values. When a paper cannot be retrieved legally, the tool stops and hands me the DOI.</p>
-        <p>Claude writes the paper summaries and the report, and the source of every number is recorded. Scripts check the page, a second Claude reviews it, and then I do. In the example below, I asked how two NASA copper alloys compare for 3-D printed rocket combustion chambers. The tools retrieved 20 of 26 papers, and the report favored GRCop-42, which gives up some room-temperature strength for higher thermal conductivity and faster printing.</p>
+        <p>When I start on a new question, I want to know quickly what has already been published on it. I built a set of tools, run by Claude Code, that find papers, retrieve the full text where access is permitted, and pull out the text, tables, and figure data. When a paper cannot be retrieved legally, the tool stops and gives me the DOI.</p>
+        <p>Claude writes the paper summaries and the report, and the tools record where every number came from. Some data are published only as a plot, so the tools digitize them, a step I tested on synthetic figures with known values. Scripts check the finished page, a second Claude reviews it, and then I do.</p>
+        <p>For the example below, I asked how two NASA copper alloys compare for 3-D printed rocket combustion chambers. The tools retrieved 23 of 26 papers, and the report favored GRCop-42, which gives up some room-temperature strength for higher thermal conductivity and faster printing.</p>
       </div>
     </div>
 
@@ -80,23 +80,23 @@
 
     <p><a class="btn" href="lit/grcop.html" target="_blank" rel="noreferrer">Read the report it produced</a></p>
 
-    <figure class="fig fig--light">
-      <img src="assets/img/lit-grcop-conductivity.png" alt="Thermal conductivity against temperature for pure copper, GRCop-42, low-iron GRCop-84 and GRCop-84. Pure copper is highest, then GRCop-42." width="1266" height="670" loading="lazy">
-      <figcaption><b>A figure from the report,</b> re-plotted from published data. GRCop-42 conducts heat better than GRCop-84 across the whole temperature range.</figcaption>
-    </figure>
+    <div class="gallery gallery--2 media">
+      <figure><button type="button" data-full="assets/img/lit-grcop-conductivity.png" data-caption="Thermal conductivity of the two alloys and pure copper, re-plotted for the report from published data." aria-label="Enlarge: Thermal conductivity of the two alloys and pure copper, re-plotted for the report from published data."><img class="fit-contain" src="assets/img/lit-grcop-conductivity.png" alt="Thermal conductivity against temperature for pure copper, GRCop-42, low-iron GRCop-84 and GRCop-84. Pure copper is highest, then GRCop-42." width="1266" height="670" loading="lazy" decoding="async"></button><figcaption>Thermal conductivity of the two alloys and pure copper, re-plotted for the report from published data.</figcaption></figure>
+      <figure><button type="button" data-full="assets/img/lit-grcop-seltzman2023-fig8.jpg" data-caption="Micrographs of both alloys as printed and after heat treatment (Seltzman &amp; Wukitch 2023, Fig. 8, CC BY-NC-ND 4.0)." aria-label="Enlarge: Micrographs of both alloys as printed and after heat treatment (Seltzman &amp; Wukitch 2023, Fig. 8, CC BY-NC-ND 4.0)."><img class="fit-contain" src="assets/img/lit-grcop-seltzman2023-fig8.jpg" alt="Grid of electron micrographs: printed GRCop-84 and GRCop-42, each as printed and after 900 C for 5 hours. The precipitates are finest in as-printed GRCop-42 and coarsen after heat treatment." width="900" height="967" loading="lazy" decoding="async"></button><figcaption>Micrographs of both alloys as printed and after heat treatment (<a href="https://doi.org/10.1080/15361055.2022.2147765" target="_blank" rel="noreferrer">Seltzman &amp; Wukitch 2023</a>, Fig. 8, CC BY-NC-ND 4.0).</figcaption></figure>
+    </div>
 
-    <figure class="fig fig--light fig--narrow">
-      <img src="assets/img/lit-grcop-seltzman2023-fig8.jpg" alt="Grid of electron micrographs: printed GRCop-84 and GRCop-42, each as printed and after 900 C for 5 hours. The precipitates are finest in as-printed GRCop-42 and coarsen after heat treatment." width="900" height="967" loading="lazy">
-      <figcaption><b>A micrograph the report collected.</b> The strengthening precipitates are finest in as-printed GRCop-42 and coarsen with heat treatment (<a href="https://doi.org/10.1080/15361055.2022.2147765" target="_blank" rel="noreferrer">Seltzman &amp; Wukitch 2023</a>, Fig. 8, CC BY-NC-ND 4.0).</figcaption>
-    </figure>
-
-    <div class="next-links"><a class="btn" href="index.html#projects">All projects</a></div>
+    <div class="next-links next-links--one"><a href="battery.html">Next: Battery materials →</a></div>
   </div>
 </main>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image"><div class="lightbox-card lightbox-card--wide"> <img id="lightbox-img" src="" alt="" class="lightbox-img"> <div class="lightbox-footer"> <span class="lightbox-caption" id="lightbox-caption"></span> <div class="lightbox-controls"> <button class="lightbox-btn" id="lightbox-prev" type="button" aria-label="Previous image">&#8592;</button> <button class="lightbox-btn" id="lightbox-next" type="button" aria-label="Next image">&#8594;</button> <button class="lightbox-btn" id="lightbox-close" type="button" aria-label="Close">&#10005;</button></div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="foot-links"><a href="index.html">Home</a><a href="https://github.com/kylehunady" target="_blank" rel="noreferrer">GitHub</a><a href="latte.html" class="cup" title="The latte log"><svg><use href="#i-cup"/></svg>Latte log</a></div>
-  <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
+  <small>Kyle Hunady · Pasadena, CA · updated December 2026</small>
 </footer>
 
 <script src="assets/js/site.js?v=20261202s"></script>

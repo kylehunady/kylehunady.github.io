@@ -546,7 +546,21 @@ def beamline(rec: Recorder, base=None):
     rec.move(p0, 700)
 
 
-BILLINGE = "https://kylehunady.github.io/billinge-group-website/"
+BILLINGE = "https://kylehunady.github.io/not-billinge-group-website/"
+
+
+# Simon Billinge appears as on the site, but the students and postdocs did not ask to be on Kyle's site. Their names,
+# initials and photos on People are the real ones with a blur over them, strong enough that they cannot be read.
+MASK = r"""document.addEventListener('DOMContentLoaded', () => { const st=document.createElement('style'); st.textContent=`
+  .who strong, button.who-row { display: inline-block; filter: blur(10px); opacity: 0.9; } .bio-head h2 { filter: blur(12px); }
+  .avatar:not(.big) { overflow: hidden; }
+  .avatar:not(.big) img { filter: blur(9px); transform: scale(1.15); }
+  .avatar:not(.big) .ini { filter: blur(11px); }
+  #photos figure { overflow: hidden; } #photos figure img { filter: blur(9px); }`; document.head.append(st);
+  const run = root => { root.querySelectorAll('.avatar:not(.big)').forEach(a => [...a.childNodes].forEach(n => {
+      if (n.nodeType===3 && n.data.trim()) { const i=document.createElement('span'); i.className='ini'; i.textContent=n.data; n.replaceWith(i); } }));
+    root.querySelectorAll('template').forEach(t => run(t.content)); };
+  run(document); });"""
 
 
 def billinge_logo(rec: Recorder, t=None):
@@ -575,6 +589,7 @@ def billinge(rec: Recorder, base=None):
     nav = lambda t: rec.rect(link(t, "header nav"))
     p0 = (1120, 300)
     rec.x, rec.y = p0
+    rec.b.call("Page.addScriptToEvaluateOnNewDocument", source=MASK)
     rec.goto(home + "index.html")
     billinge_logo(rec, 1.5)
     rec.hold(900)
@@ -588,7 +603,7 @@ def billinge(rec: Recorder, base=None):
     rec.hold(200)
     rec.click()                                  # -> people.html
     rec.move((1120, 560), 400)
-    card = "[...document.querySelectorAll('button.who')][0]"
+    card = "document.querySelector('button[data-person=sbanerjee]')"   # a profile with positions, education, skills
     y = rec.b.js(f"({card}).getBoundingClientRect().top + scrollY") - 260
     rec.scroll(y, 1300)
     rec.hold(300)

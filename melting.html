@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261223d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261223e">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Entropy of melting with a downloaded force field","description":"Can MACE-OMAT-0, a pretrained interatomic potential, reproduce the entropy of melting? A comparison with fitted potentials and with experiment.","url":"https://kylehunady.github.io/melting.html","image":"https://kylehunady.github.io/assets/img/proj-melting.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kylehunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kylehunady.github.io/index.html#projects"}, {"@type": "ListItem", "position": 3, "name": "Entropy of melting", "item": "https://kylehunady.github.io/melting.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -53,12 +53,11 @@
   <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 </svg>
-<header class="page__head">
+<header class="page__head page__head--left">
   <div class="container header__container">
     <!-- crumbs --><div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#projects">Projects</a></li><li aria-current="page">Entropy of melting</li></ol></div><!-- /crumbs -->
-    <p class="header__eyebrow">Machine-learned potentials · Caltech</p>
+    <p class="header__eyebrow">Caltech, 2026</p>
     <h1>Entropy of melting with a downloaded force field</h1>
-    <p class="header__line">Testing whether a pretrained machine-learned potential can reproduce the entropy of melting.</p>
   </div>
 </header>
 
@@ -66,10 +65,11 @@
   <div class="container">
 
     <div class="intro2 intro2--plain" id="status">
-      <figure><img src="assets/img/proj-melting.jpg" alt="Two simulated slabs of lead, half crystal and half liquid: at 590 K the crystal grows, at 663 K it melts" width="900" height="562"><figcaption>Simulated lead, half crystal (gold) and half liquid (blue). The melting point lies between a temperature where the crystal grows and one where it melts.</figcaption></figure>
+      <figure><img src="assets/img/proj-melting.jpg" alt="Two simulated slabs of lead, half crystal and half liquid: at 590 K the crystal grows, at 663 K it melts" width="900" height="562"><figcaption>Simulated lead, half crystal (gold) and half liquid (blue). The crystal grows at 590 K and melts at 663 K.</figcaption></figure>
       <div>
-        <p>The entropy of melting is the difference in entropy between a liquid and its crystal at the melting point. Camille Bernal-Choban’s Caltech thesis computed it with machine-learned potentials fitted to each element [<a href="https://doi.org/10.1038/s43246-024-00695-x" target="_blank" rel="noreferrer">Bernal-Choban et al. 2024</a>]. Fitting takes many quantum-mechanical calculations for every new element. I am repeating the workflow with MACE-OMAT-0, a pretrained potential that anyone can download, and comparing the results with Bernal-Choban’s and with experiment.</p>
-        <p>So far the agreement is partial. The entropies of fusion of germanium, silicon, and bismuth fall within 4% of experiment (bismuth’s with a large uncertainty), but lead’s is 26% too high, against 8% for the fitted potential. For the first three, the model underestimates both the latent heat and the melting point by about the same fraction, so the errors largely cancel in their ratio. The melting points themselves are 32% too low for germanium, 14% for silicon, and 18% for bismuth; lead’s is within 2%. Tin could not be tested, because its crystal loses its structure in the model well below the melting point.</p>
+        <p>A liquid has more entropy than its crystal, and the difference at the melting point is the entropy of melting. Camille Bernal-Choban computed it in a Caltech thesis using machine-learned potentials fitted to each element [<a href="https://doi.org/10.1038/s43246-024-00695-x" target="_blank" rel="noreferrer">Bernal-Choban et al. 2024</a>]. The fitting takes many quantum-mechanical calculations, and they have to be repeated for every new element.</p>
+        <p>I wanted to know whether a pretrained potential could replace that step. I am repeating the workflow with MACE-OMAT-0, which anyone can download, and comparing the results with Bernal-Choban’s and with experiment. To find a melting point, I simulate a crystal and its liquid side by side and look for the temperature where neither one grows.</p>
+        <p>So far the agreement is partial. The entropies of fusion of germanium, silicon, and bismuth fall within 4% of experiment (bismuth’s with a large uncertainty), but mostly because two errors cancel. The model underestimates both the latent heat and the melting point by about the same fraction, and the melting points are 32% too low for germanium, 14% for silicon, and 18% for bismuth. Lead’s melting point is within 2%, but its entropy is 26% too high, against 8% for the fitted potential. I could not test tin, because its crystal loses its structure in the model well below the melting point.</p>
       </div>
     </div>
 
@@ -82,10 +82,10 @@
       </div>
       <div class="fig-out" aria-live="polite" hidden></div>
       <div class="tablewrap m-tab" hidden></div>
-      <p class="cap"><span class="tag-data">data</span><b>The entropy of fusion is close to experiment except for lead, while most melting points are underestimated.</b> The first two panels show the percent difference from experiment. The third shows the electronic contribution, for which the thesis value from density functional theory is the only reference. White bars are MACE’s uncertainties, and the open circle (bismuth) is preliminary.</p>
+      <p class="cap"><span class="tag-data">data</span>Melting point and entropy of fusion as percent differences from experiment, and the electronic part of the entropy, where the only reference is the thesis value from density functional theory. White bars are MACE’s uncertainties, and the open circle (bismuth) is preliminary.</p>
     </div>
 
-    <div class="next-links"><a class="btn" href="entropy.html">Alloy entropy</a><a class="btn" href="automation.html">Literature workflow</a><a class="btn" href="index.html#projects">All projects</a></div>
+    <div class="next-links next-links--one"><a href="automation.html">Next: Literature workflow →</a></div>
   </div>
 </main>
 
@@ -96,7 +96,7 @@
 
 <footer>
   <div class="foot-links"><a href="index.html">Home</a><a href="https://github.com/kylehunady" target="_blank" rel="noreferrer">GitHub</a><a href="latte.html" class="cup" title="The latte log"><svg><use href="#i-cup"/></svg>Latte log</a></div>
-  <small>Kyle Hunady · Pasadena, CA · updated November 2026</small>
+  <small>Kyle Hunady · Pasadena, CA · updated December 2026</small>
 </footer>
 
 <script src="assets/js/site.js?v=20261202s"></script>

@@ -24,8 +24,8 @@ PROJECTS = ("Projects", "index.html#projects")
 # page -> (section or None, short label for this page)
 PAGES = {
     "entropy.html": (RESEARCH, "Alloy entropy"),
-    "instrument.html": (RESEARCH, "Reading rocks with gamma rays"),
-    "sinrg.html": (RESEARCH, "Reading rocks with gamma rays"),
+    "instrument.html": (RESEARCH, "Miniaturized Mössbauer spectrometer"),
+    "sinrg.html": (RESEARCH, "Miniaturized Mössbauer spectrometer"),
     "melting.html": (PROJECTS, "Entropy of melting"),
     "battery.html": (PROJECTS, "Battery materials"),
     "reu.html": (PROJECTS, "Clots as a drug target"),

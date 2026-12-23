@@ -1345,3 +1345,15 @@ dl.role dd { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); 
 
 /* the header is sticky, so an anchored subheading needs room above it */
 .page h2[id], .page h3[id] { scroll-margin-top: 5rem; }
+
+/* project pages: where/when, title, then photo beside the story, then one row of captioned media (2026-12-23) */
+.page__head--left .header__container { text-align: left; }
+.page__head--left .crumbs { margin-bottom: 2rem; }
+.page__head--left .header__eyebrow { letter-spacing: 0.04em; text-transform: none; font-size: 0.8rem; }
+.page__head--left + .page .intro2 { grid-template-columns: 5fr 6fr; gap: 2.2rem; margin-top: 1.4rem; }
+.media { gap: 1.1rem; align-items: start; margin-top: 0.6rem; }
+.media img.fit-contain { aspect-ratio: auto; }
+.media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.5rem; background: #000; }
+@media (max-width: 760px) { .page__head--left + .page .intro2 { grid-template-columns: 1fr; gap: 1.2rem; } }
+.media--wide { grid-template-columns: 1.75fr 1fr; }
+@media (max-width: 760px) { .media--wide { grid-template-columns: 1fr; } }
