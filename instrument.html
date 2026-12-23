@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading rocks with gamma rays · Kyle Hunady</title>
-<meta name="description" content="SiNRG, a small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, what limits its spectra, and a better head design.">
+<meta name="description" content="SiNRG, a small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, how the head works and what limits its spectra.">
 <link rel="canonical" href="https://kylehunady.github.io/instrument.html">
 <script>if(location.search.indexOf("from=sinrg")>-1)history.replaceState(null,"",location.pathname+location.hash);</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kylehunady.github.io/instrument.html">
 <meta property="og:title" content="Reading rocks with gamma rays · Kyle Hunady">
-<meta property="og:description" content="A small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, how the head works, what limits its spectra, and the measurements and photon model behind a better design.">
+<meta property="og:description" content="A small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, how the head works and what limits its spectra.">
 <meta property="og:image" content="https://kylehunady.github.io/assets/img/og-card.png?v=20261201d">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0C0B">
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261212a">
 
-<!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reading rocks with gamma rays","description":"SiNRG, a small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, what limits its spectra, and a better head design.","url":"https://kylehunady.github.io/instrument.html","image":"https://kylehunady.github.io/assets/img/proj-spectrometer.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kylehunady.github.io/#website"}}</script><!-- /seo-ld -->
+<!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reading rocks with gamma rays","description":"SiNRG, a small Mössbauer and X-ray fluorescence head for reading rocks on Mars: what the iron tells you, how the head works and what limits its spectra.","url":"https://kylehunady.github.io/instrument.html","image":"https://kylehunady.github.io/assets/img/proj-spectrometer.jpg","inLanguage":"en","author":{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://kylehunady.github.io/#website"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://kylehunady.github.io/index.html#research"}, {"@type": "ListItem", "position": 3, "name": "Reading rocks with gamma rays", "item": "https://kylehunady.github.io/instrument.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="pg-instrument">
@@ -87,18 +87,17 @@
       </svg></div>
       <figcaption><b>The prototype head.</b> A rock goes in front of three openings: the ²⁴¹Am source for X-ray fluorescence, the silicon drift detector that counts photons from both, and the ⁵⁷Co source for Mössbauer spectroscopy, which a small piezo drive moves back and forth.</figcaption></figure>
 
-    <div class="callout tldr"><div>SiNRG is a lab prototype of a small instrument head for Mars. Pressed against a rock, it measures the elements (<b>X-ray fluorescence</b>, XRF) and which minerals hold the iron (<b>Mössbauer spectroscopy</b>) with one detector. Mössbauer spectra are slow to collect and their lines blur, and the head’s geometry trades one against the other. In the model, moving the source closer collects <b>8× the counts</b> but widens the outer iron line from 0.31 to 0.73 mm/s (line widths are given as source velocity). The model predicts that a redesigned head could keep today’s photon-angle broadening at about twice the count rate. No hardware has tested that yet.</div></div>
+    <div class="callout tldr"><div>SiNRG is a lab prototype of a small instrument head for Mars. Pressed against a rock, it measures the elements (<b>X-ray fluorescence</b>, XRF) and which minerals hold the iron (<b>Mössbauer spectroscopy</b>) with one detector. Mössbauer spectra are slow to collect and their lines blur, and the head’s geometry trades one against the other. In the model, moving the source closer collects <b>8× the counts</b> but widens the outer iron line from 0.31 to 0.73 mm/s (line widths are given as source velocity).</div></div>
 
     <h2 id="what-i-did">What I did</h2>
     <ul class="bullets">
       <li><b>Drive.</b> Measured the real velocity of the moving source with a laser vibrometer. Compared candidate feedback sensors.</li>
       <li><b>Counting electronics.</b> Debugged the counting chain that files each detected photon by the source velocity at that moment.</li>
-      <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it (<a href="montecarlo.html#pipeline">how the model works</a>). It covers only the blur from photon angles (<a href="montecarlo.html#limits">what the model leaves out</a>).</li>
-      <li><b>A better head.</b> The model predicts that moving the source about 12 mm back in the next design keeps today’s line sharpness at about twice the count rate (the prediction has not been tested on hardware; <a href="montecarlo.html#heads">design comparison</a>).</li>
+      <li><b>Photon model.</b> Wrote a Monte Carlo model of photon paths and measured the assembled head from photographs to feed it. It covers only the blur from photon angles.</li>
     </ul>
 
     <div class="nbmap" role="navigation" aria-label="On this page"><ol class="parts">
-      <li><a href="#what-i-did"><b>What I did</b><span>Drive, counting electronics, photon model, a better head</span></a></li>
+      <li><a href="#what-i-did"><b>What I did</b><span>Drive, counting electronics, photon model</span></a></li>
       <li><a href="#how"><b>I. One head, two measurements</b><span>Elements and iron minerals from one detector</span></a></li>
       <li><a href="#limits"><b>II. What limits a spectrum</b><span>Counting time against line sharpness</span></a></li>
       <li><a href="#status"><b>III. Status</b><span>Where the prototype stands, and the bench</span></a></li>
@@ -187,11 +186,11 @@
 
 
     <h3>Photon angles</h3>
-    <p>A source closer to the aperture lets in more photons at wider angles, so you count faster and the lines blur. MIMOS II sized its aperture by the same trade [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>]. The <a href="montecarlo.html">Monte Carlo page</a> derives the effect and compares real head designs.</p>
+    <p>A source closer to the aperture lets in more photons at wider angles, so you count faster and the lines blur. MIMOS II sized its aperture by the same trade [<a href="https://doi.org/10.1029/2003JE002138" target="_blank" rel="noreferrer">Klingelhöfer et al. 2003</a>].</p>
     <div class="fig fig--light">
       <canvas role="img" id="f5" class="story" aria-label="Side view of a source behind an aperture with rays at angle theta, the Monte Carlo angle distributions for the source 30 mm and 8 mm back, and an iron sextet through each"></canvas>
       <div class="fig-controls"><label>Photon angle (θ) <input type="range" id="f5-th" min="0" max="45" step="1" value="12"></label><span class="seg" id="f5-sb"></span><span class="seg" id="f5-zoom"></span></div>
-      <p class="cap"><span class="tag-model">simulated</span><b>Speed versus sharpness.</b> With the source 8 mm behind the aperture (purple) the head collects 8× the counts of 30 mm (blue), but the outer iron line widens to 0.73 mm/s instead of 0.31 (0.28 with no spread). The slider shows the shift for a single angle. The <a href="montecarlo.html">Monte Carlo page</a> has the model behind it and the real head designs.</p>
+      <p class="cap"><span class="tag-model">simulated</span><b>Speed versus sharpness.</b> With the source 8 mm behind the aperture (purple) the head collects 8× the counts of 30 mm (blue), but the outer iron line widens to 0.73 mm/s instead of 0.31 (0.28 with no spread). The slider shows the shift for a single angle.</p>
     </div>
 
     <h2 class="part" id="status"><span>III</span>Status</h2>
@@ -223,7 +222,7 @@
       <li>G. Klingelhöfer, The miniaturized spectrometer MIMOS II. In <i>Mössbauer Spectroscopy in Materials Science</i>, 413 (Kluwer, 1999). <a href="https://doi.org/10.1007/978-94-011-4548-0_39" target="_blank" rel="noreferrer">doi</a></li>
     </ol>
 
-    <div class="next-links"><a class="btn" href="montecarlo.html">Monte Carlo model</a><a class="btn" href="entropy.html">Alloy entropy</a><a class="btn" href="index.html#research">All research</a></div>
+    <div class="next-links"><a class="btn" href="entropy.html">Alloy entropy</a><a class="btn" href="index.html#research">All research</a></div>
   </div>
 </main>
 
@@ -239,8 +238,8 @@
 
 <script src="assets/js/site.js?v=20261202s"></script>
 <script src="assets/js/md.js?v=20261116081401"></script>
-<script src="assets/js/mc-story-data.js?v=20261118170000"></script>
-<script src="assets/js/mc-story.js?v=20261202r" data-mc="assets/data/mc.json?v=20261116204832"></script>
+<script src="assets/js/mc-story-data.js?v=20261223a"></script>
+<script src="assets/js/mc-story.js?v=20261223a"></script>
 <script src="assets/js/sinrg.js?v=20261202k114"></script>
 </body>
 </html>

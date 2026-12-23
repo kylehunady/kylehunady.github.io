@@ -27,7 +27,6 @@ PAGES = {
     "instrument.html": (RESEARCH, "Reading rocks with gamma rays"),
     "sinrg.html": (RESEARCH, "Reading rocks with gamma rays"),
     "melting.html": (PROJECTS, "Entropy of melting"),
-    "montecarlo.html": (PROJECTS, "Monte Carlo model"),
     "battery.html": (PROJECTS, "Battery materials"),
     "reu.html": (PROJECTS, "Clots as a drug target"),
     "squares.html": (PROJECTS, "Sound squares"),

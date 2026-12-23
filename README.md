@@ -10,7 +10,7 @@ sinrg.html            noindex redirect to instrument.html (briefly live 2026-11-
 entropy.html          project page: alloy entropy (Debye entropy figure, gallery)
 automation.html       project page: research automation (the literature workflow), figures drawn from measured numbers
 lit/grcop.html, lit/grcop-v1.html   standalone report artifacts that automation.html presents (own styles, back link only)
-montecarlo.html       project page: photon-path Monte Carlo of the spectrometer head (mc-story.js, data from tools/mc_page.py)
+montecarlo.html       noindex redirect to instrument.html (page taken down 2026-12-23)
 melting.html          project page: entropy of melting with a downloaded machine-learned potential (melt.js)
 battery.html          project page: Li2OHCl solid electrolyte and foamed NMC cathodes, Georgia Tech (eis-primer.js)
 reu.html              project page: modified clots as a drug target, UC San Diego REU 2021
@@ -96,10 +96,8 @@ clears them with the JPL collaborators: the instrument CAD, the measured spectra
 plots (paper in preparation). The alloy paper is published (Acta Materialia 321, 122808); its figures
 are under the publisher's licence, so redraw rather than reproduce them.
 
-**Cleared by Kyle 2026-12-02:** the interior photos of the open head. Seven SiNRG photos are in
-`assets/img/gallery/sinrg/` but not yet linked from a page: open-head detector, jarosite in the open
-head, lead castle, 3-D-printed prototype head, rock to powder, glass standard, gas-detector window
-(each with a `-t` thumbnail). To publish one, add a `<figure>` in that page's gallery block.
+**2026-12-23:** the Monte Carlo page, its data and the unlinked instrument photos were taken down. Nothing about the
+head's design geometry or unpublished results goes on the site until the paper is out or JPL clears it.
 
 ## Cache busting
 
