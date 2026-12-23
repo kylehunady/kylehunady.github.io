@@ -14,9 +14,9 @@ FD = os.path.join(sys.argv[1], "")
 W, H, M = 1200, 627, 72
 BG, WHITE, MUTED, ACCENT = (11, 12, 11), (242, 243, 240), (186, 188, 184), (217, 178, 111)
 SS = 3                                                     # supersample, then downscale for clean edges
-STRIP = [  # order follows the subtitle: alloy thermo (Cp puck), Mossbauer instrument (MC head), then making, then people
+STRIP = [  # order follows the subtitle: alloy thermo (Cp puck), spectrometer prototype, then making, then people
     ("assets/img/proj-calorimetry.jpg", .53, .50, .62),          # heat-capacity puck
-    ("assets/img/og-src-mc.png", .50, .44, .80),                 # photon Monte Carlo head: source, beam through the opening, detector (frame of the live card animation, assets/js/cards.js mcHead, labels off)
+    ("assets/img/proj-spectrometer.jpg", .50, .50, 1.0),        # spectrometer prototype on the bench
     ("assets/img/gallery/art/resin-lamp.jpg", .50, .56, .66),    # resin lamp
     ("assets/img/outreach/alpine.jpg", .50, .64, .74),           # Caltech Alpine Club group hike, banner centred
 ]
@@ -76,7 +76,7 @@ y += 22 + 24
 for l in lines:
     d.text((x * SS, y * SS), l, font=mono("SemiBold", size * SS), fill=WHITE)
     y += lh
-d.text((x * SS, (y + 14) * SS), "Alloy thermodynamics and Mössbauer instruments", font=sans(26 * SS), fill=MUTED)
+d.text((x * SS, (y + 14) * SS), "Alloy thermodynamics and planetary spectrometers", font=sans(26 * SS), fill=MUTED)
 
 # photo strip
 g, th = 12, 236
