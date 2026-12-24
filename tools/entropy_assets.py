@@ -10,7 +10,7 @@ Outputs:
 
 Entropy is re-integrated here from Cp/T (trapezoid), with the region below the lowest measured
 point closed by a Cp/T = gamma + beta T^2 fit, so the curve and the table on the page come from
-one calculation. `--check` prints S(385 K) against the paper's Table 3.
+one calculation. `--check` prints S(385 K) against the paper's Table 2.
 
     python tools/entropy_assets.py [--check]
 """
@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 SITE = Path(__file__).resolve().parents[1]
 HEA = Path.home() / "Documents/1Research/HEA"
-BUNDLES = HEA / "Al-addition/data/bundles"     # final processed Cp; reproduces Table 3 to 0.02 kB/atom
+BUNDLES = HEA / "Al-addition/data/bundles"     # final processed Cp; reproduces Table 2 to 0.02 kB/atom
 XRD = HEA / "xrd/data/all-alloys"
 PAPER = Path.home() / "Documents/1Research/planning/papers/Contributions_to_the_Entropy_of_High_Entropy_Alloys"
 
@@ -38,7 +38,7 @@ SAMPLES = {
     "Ap2NTTZ1": ("Al0.2NbTa0.5TiZr", "refractory", 0.2),
     "Ap3NTTZ1": ("Al0.3NbTa0.5TiZr", "refractory", 0.3),
 }
-# Paper Table 3(a), S_meas(385 K) in kB/atom
+# Paper Table 2(a), S_meas(385 K) in kB/atom
 TABLE = {"CCFN1": 4.61, "Ap2CCFN2": 4.56, "ACCFN1": 4.23, "CCFMN1": 4.71, "A1p25CCFMN1": 4.27,
          "NTTZ1": 5.62, "Ap2NTTZ1": 5.40, "Ap3NTTZ1": 5.28}
 

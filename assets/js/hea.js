@@ -53,9 +53,9 @@
   }
 
   /* ------------------------------------------------------------ the budget ---
-   * Published Table 3(b) of the paper, 385 K, kB/atom: the entropy change on adding Al,
+   * Published Table 2(b) of the paper, 385 K, kB/atom: the entropy change on adding Al,
    * split into ideal mixing, measured, and ordering or segregation. */
-  var DELTA = [   // Table 3(b): adding Al
+  var DELTA = [   // Table 2(b): adding Al
     { a: 'CoCrFeNi → AlCoCrFeNi', cfgI: 0.22, meas: -0.38, cfgE: -0.08 },
     { a: 'CoCrFeMnNi → Al1.25CoCrFeMnNi', cfgI: 0.18, meas: -0.44, cfgE: -0.18 },
     { a: 'NbTa0.5TiZr → Al0.3NbTa0.5TiZr', cfgI: 0.16, meas: -0.34, cfgE: 0.17 }
@@ -127,7 +127,7 @@
   }
   /* Small multiples: one Cp/T panel per family, the Al-free alloy (blue) against the alloy with
    * the most Al (gold). The area between the two curves up to 385 K is the change in measured
-   * entropy, shaded and labelled with the published Table 3 value. */
+   * entropy, shaded and labelled with the published Table 2 value. */
   var DS385 = { cantor: ['CCFN1', 'ACCFN1', -0.38], cantor5: ['CCFMN1', 'A1p25CCFMN1', -0.44],
                 refractory: ['NTTZ1', 'Ap3NTTZ1', -0.34] };
   function cppair(root) {

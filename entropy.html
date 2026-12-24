@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=cup3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261223f">
+<link rel="stylesheet" href="assets/css/site.css?v=20261224b">
 <!-- seo-ld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","@id":"https://doi.org/10.1016/j.actamat.2026.122808","headline":"The entropy of “high-entropy” alloys of transition metals with aluminum","name":"The entropy of “high-entropy” alloys of transition metals with aluminum","author":[{"@type":"Person","@id":"https://kylehunady.github.io/#person","name":"Kyle Hunady","url":"https://kylehunady.github.io/"},{"@type":"Person","name":"Ihab Elmasri"},{"@type":"Person","name":"Brent Fultz"}],"datePublished":"2026","isPartOf":{"@type":"PublicationVolume","volumeNumber":"321","isPartOf":{"@type":"Periodical","name":"Acta Materialia"}},"pagination":"122808","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1016/j.actamat.2026.122808"},"url":"https://doi.org/10.1016/j.actamat.2026.122808","about":["high-entropy alloys","heat capacity","vibrational entropy"],"subjectOf":{"@type":"WebPage","url":"https://kylehunady.github.io/entropy.html"}}</script><!-- /seo-ld -->
 <!-- crumbs-ld --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kylehunady.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://kylehunady.github.io/index.html#research"}, {"@type": "ListItem", "position": 3, "name": "Alloy entropy", "item": "https://kylehunady.github.io/entropy.html"}]}</script><!-- /crumbs-ld --><!-- goatcounter --><script data-goatcounter="https://kylehunady.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -73,6 +73,12 @@
       </div>
     </div>
 
+    <div class="sum" role="group" aria-label="Total entropy equals configurational plus vibrational plus electronic plus magnetic entropy">
+      <span class="sum__t"><b><i>S</i></b><small>total</small></span><span class="sum__o">=</span>
+      <span class="sum__g sum__g--est"><span class="sum__r"><span class="sum__t"><b><i>S</i><sub>conf</sub></b><small>configurational</small></span></span><em>estimated from composition and chemical order</em></span><span class="sum__o">+</span>
+      <span class="sum__g sum__g--meas"><span class="sum__r"><span class="sum__t"><b><i>S</i><sub>vib</sub></b><small>vibrational</small></span><span class="sum__o">+</span><span class="sum__t"><b><i>S</i><sub>el</sub></b><small>electronic</small></span><span class="sum__o">+</span><span class="sum__t"><b><i>S</i><sub>mag</sub></b><small>magnetic</small></span></span><em>measured together, ∫ (<i>C</i><sub>p</sub>/<i>T</i>) d<i>T</i></em></span>
+    </div>
+
     <h2 id="measure">Heat capacity</h2>
 
     <p>The area under C<sub>p</sub>/T is the vibrational, electronic, and magnetic entropy added together. Atoms do not trade places at these temperatures, so the measurement misses the configurational entropy, which we estimated separately. Aluminum is light and forms stiff, partly covalent bonds with the transition metals. Both are expected to raise the vibrational frequencies and lower the entropy.</p>
@@ -89,7 +95,7 @@
 
     <h2 id="doubt">Chemical order</h2>
 
-    <p>The ideal mixing entropy assumes that every element is equally likely to sit on every site. In the two aluminum-rich Cantor-type alloys, X-ray diffraction showed B2 order, where the elements divide between two sets of lattice sites. We estimate that this lowers their configurational entropy by 0.30–0.36 k<sub>B</sub> per atom. The refractory alloys had no B2 order. They did separate into regions of different composition as they solidified, but that lowers it by only 0.03–0.05.</p>
+    <p>The ideal mixing entropy assumes that every element is equally likely to sit on every site. In the most aluminum-rich alloys of the CoCrFeNi and CoCrFeMnNi families, X-ray diffraction showed B2 order, where the elements divide between two sets of lattice sites. We estimate that this lowers their configurational entropy by 0.30–0.36 k<sub>B</sub> per atom. The refractory alloys (the NbTa<sub>0.5</sub>TiZr family) had no B2 order. They did separate into regions of different composition as they solidified, but that lowers it by only 0.03–0.05.</p>
 
     <div class="gallery gallery--2 media">
       <figure><button type="button" data-full="assets/img/hea-sem-al125cocrfemnni.jpg" data-caption="Dendrites in Al1.25CoCrFeMnNi, which has B2 order." aria-label="Enlarge: Dendrites in Al1.25CoCrFeMnNi, which has B2 order."><img class="fit-contain" src="assets/img/hea-sem-al125cocrfemnni.jpg" alt="Backscattered-electron micrograph of Al1.25CoCrFeMnNi showing rounded dendrites in a lighter network" width="1024" height="695" loading="lazy" decoding="async"></button><figcaption>Dendrites in Al<sub>1.25</sub>CoCrFeMnNi, which has B2 order.</figcaption></figure>
@@ -98,13 +104,19 @@
 
     <h2 id="open">The net effect of aluminum</h2>
 
+    <p>Adding the changes in each contribution gives the net effect. For CoCrFeNi with the most aluminum, in k<sub>B</sub> per atom at 385 K:</p>
+
+    <div class="sum" role="group" aria-label="Net change of minus 0.46 equals plus 0.22 from ideal mixing, minus 0.30 from ordering, minus 0.38 measured">
+      <span class="sum__t sum__t--net"><b>−0.46</b><small>net change</small></span><span class="sum__o">=</span><span class="sum__t sum__t--mix"><b>0.22</b><small>ideal mixing</small></span><span class="sum__o">−</span><span class="sum__t sum__t--ord"><b>0.30</b><small>B2 ordering</small></span><span class="sum__o">−</span><span class="sum__t sum__t--cal"><b>0.38</b><small>measured loss</small></span>
+    </div>
+
     <div class="fig" data-hea="budget">
       <canvas role="img" class="hea-delta plot" aria-label="Entropy change on adding aluminum, by contribution, for three alloy families"></canvas>
       <div class="legend"><span><i style="background:var(--steel)"></i>Gain from ideal mixing</span><span><i style="background:#8FA095"></i>Measured change</span><span><i style="background:#A99BC9"></i>Ordering or segregation</span><span><i style="background:var(--accent)"></i>Net change</span></div>
-      <p class="cap"><span class="tag-data">data</span>Entropy change on adding the most aluminum, split by contribution. The net changes are −0.46, −0.62, and −0.17 k<sub>B</sub> per atom. The heat-capacity term is measured, and the mixing and ordering terms are estimates or bounds.</p>
+      <p class="cap"><span class="tag-data">data</span>Entropy change on adding the most aluminum, split by contribution. The net changes are −0.46, −0.62, and −0.17 k<sub>B</sub> per atom. The heat-capacity term is measured, the mixing term is calculated from the composition, and the ordering term is an estimate. The refractory ordering bar is near zero because segregation is about the same with and without aluminum.</p>
     </div>
 
-    <p>After the paper, I calculated the vibrational entropy with MACE, a machine-learned potential. At 385 K it comes within 0.02 k<sub>B</sub> per atom of the measured entropy of NbTa<sub>0.5</sub>TiZr but falls about 0.6 short for CoCrFeMnNi. Electronic and magnetic entropy can explain at most about half of that gap.</p>
+    <p>After the paper, I calculated the vibrational entropy with MACE, a machine-learned potential. At 385 K it comes within 0.02 k<sub>B</sub> per atom of the measured entropy of NbTa<sub>0.5</sub>TiZr but falls about 0.6 short for CoCrFeMnNi. Electronic and magnetic entropy can explain at most about half of that gap. The calculation also misses most of the effect of aluminum in the refractory family, giving a loss of 0.10 k<sub>B</sub> per atom where I measured 0.34.</p>
 
     <div class="next-links next-links--one"><a href="melting.html">Next: Entropy of melting →</a></div>
   </div>
@@ -122,6 +134,6 @@
 
 <script src="assets/js/site.js?v=20261202s"></script>
 <script src="assets/js/md.js?v=20261116081401"></script>
-<script src="assets/js/hea.js?v=20261202a"></script>
+<script src="assets/js/hea.js?v=20261224a"></script>
 </body>
 </html>
