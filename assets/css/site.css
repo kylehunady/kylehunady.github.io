@@ -1392,3 +1392,11 @@ dl.role dd { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); 
 .sum__g--meas .sum__r { border-color: #8FA095; } .sum__g--meas em { color: #A9B8AF; }
 .sum__t--net b { color: var(--accent); } .sum__t--mix b { color: var(--steel); } .sum__t--ord b { color: #A99BC9; } .sum__t--cal b { color: #A9B8AF; }
 @media (max-width: 640px) { .sum { gap: 0.6rem 0.45rem; } .sum__t b, .sum__o { font-size: 1.25rem; } .sum__t small { font-size: 0.72rem; } .sum__r { gap: 0.4rem; padding-inline: 0; } }
+
+/* latte.html: the big quote under the title */
+.latte-quote { margin: 1.8rem auto 0; max-width: 46rem; }
+.latte-quote blockquote { margin: 0; font-family: var(--mono); font-size: clamp(1.5rem, 5vw, 2.6rem); line-height: 1.25; color: var(--accent); transform: rotate(-1deg); text-wrap: balance; }
+.latte-quote figcaption { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+/* six nav links on the smallest phones */
+@media (max-width: 350px) { nav { font-size: 0.66rem; padding-inline: 0.6rem; } }
