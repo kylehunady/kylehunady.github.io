@@ -1,6 +1,6 @@
 """Record a short, seamlessly looping animated WebP of someone using a website.
 
-    python -I tools/site_loop.py gsc            # -> assets/img/design-gsc-loop.webp + -poster.jpg
+    python -I tools/site_loop.py gsc            # -> assets/img/design-gsc-loop.webp + .avif + -poster.jpg
     python -I tools/site_loop.py alpine
     python -I tools/site_loop.py fultz --base http://127.0.0.1:PORT/
     python -I tools/site_loop.py explore URL    # dump menu links + a screenshot to plan a script
@@ -399,6 +399,13 @@ class Recorder:
         out = IMG / f"design-{name}-loop.webp"
         ims[0].save(out, save_all=True, append_images=ims[1:], duration=durs, loop=0,
                     quality=quality, method=6, minimize_size=True, allow_mixed=True)
+        # Animated AVIF beside the WebP: it codes motion between frames, so a long clip is about a third the
+        # size. The page lists it first in <picture>; the WebP is the fallback.
+        w = min(ims[0].size[0], 1200)
+        small = [im.resize((w, round(im.size[1] * w / im.size[0])), Image.LANCZOS) for im in ims]
+        avif = out.with_suffix(".avif")
+        small[0].save(avif, save_all=True, append_images=small[1:], duration=durs, quality=55, speed=6)
+        print(f"  {avif.name}: {avif.stat().st_size / 1e6:.2f} MB, {w} px wide")
         poster = IMG / f"design-{name}-poster.jpg"
         ims[0].save(poster, quality=84, optimize=True, progressive=True)
         print(f"  {out.name}: {out.stat().st_size / 1e6:.2f} MB, {len(ims)} frames, "

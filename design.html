@@ -118,8 +118,8 @@
         <p>A proposed site for Simon Billinge’s research group at UC Santa Barbara. It replaces the group’s two older sites with one, and it rebuilds itself every night from the group’s database, so people, papers and talks stay current without anyone editing a page.</p>
         <p class="design__links"><a href="https://kylehunady.github.io/not-billinge-group-website/" target="_blank" rel="noreferrer">Live site</a> · <a href="https://github.com/kylehunady/not-billinge-group-website" target="_blank" rel="noreferrer">Source</a></p></div>
       <figure class="bcitem__media design__pair">
-        <div class="design__side design__side--then"><p class="design__tag">Before</p><img src="assets/img/design-billinge-before.jpg" alt="The WordPress site before: a menu bar, a faded Columbia skyline banner with the group name, a paragraph of text and a list of research essays." width="1440" height="900" loading="lazy"><img class="design__shot2" src="assets/img/design-billinge-gh-before.jpg" alt="The second older site: a row of grey icon links over a large spaced-out title and a New York skyline photo." width="1440" height="900" loading="lazy"><p class="design__cap">The two sites it replaces, December 2026: thebillingegroup.com (WordPress, top) and billingegroup.github.io.</p></div>
-        <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-billinge-poster.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/img/design-billinge-loop.webp" alt="The Billinge Group site, clicking through its menu: research area cards, a member’s profile on People with the name and photo blurred, the publication list filtered as a word is typed, and back on Home the logo’s seam sweeps up once." width="960" height="600" loading="lazy"></picture><p class="design__cap">Students’ and postdocs’ names and photos are blurred.</p></div>
+        <div class="design__side design__side--then"><p class="design__tag">Before</p><div class="design__halves"><img src="assets/img/design-billinge-before.jpg" alt="The WordPress site before: a menu bar, a faded Columbia skyline banner with the group name, a paragraph of text and a list of research essays." width="1440" height="900" loading="lazy"><img src="assets/img/design-billinge-gh-before.jpg" alt="The second older site: a row of grey icon links over a large spaced-out title and a New York skyline photo." width="1440" height="900" loading="lazy"></div><p class="design__cap">The two sites it replaces, December 2026: thebillingegroup.com (WordPress, left) and billingegroup.github.io.</p></div>
+        <div class="design__side design__side--now"><p class="design__tag">Now</p><picture><source srcset="assets/img/design-billinge-poster.jpg" media="(prefers-reduced-motion: reduce)"><source srcset="assets/img/design-billinge-loop.avif" type="image/avif"><img src="assets/img/design-billinge-loop.webp" alt="The Billinge Group site, clicking through its menu: research area cards, a member’s profile on People with the name and photo blurred, the publication list filtered as a word is typed, and back on Home the logo’s seam sweeps up once." width="960" height="600" loading="lazy"></picture><p class="design__cap">Students’ and postdocs’ names and photos are blurred.</p></div>
       </figure>
     </article>
     <article class="bcitem design" id="beamline">
@@ -152,7 +152,8 @@
   .design__links { font-size: 0.85rem; margin-top: 0.4rem; }
   .bcitem__media .design__logo { margin-top: 0.8rem; max-width: 16rem; border-radius: 0; }
   .bcitem__media .design__logo--square { margin-top: 0; max-width: 12rem; }
-  .design__pair .design__shot2 { margin-top: 0.8rem; }
+  /* two old sites side by side, each at half the column */
+  .design__halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; align-items: start; }
 </style>
 
 <footer>
